@@ -4,7 +4,7 @@ import uuid
 
 
 class Product(CommonInfo):
-    """Class containing fields for the Project model."""
+    """Class containing fields for the Product model."""
 
     id = models.UUIDField(
         primary_key=True,
@@ -16,3 +16,6 @@ class Product(CommonInfo):
         blank=True,
         default="",
     )
+
+    def __str__(self) -> str:
+        return str(self.title)

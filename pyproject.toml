@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools>=77.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,8 +7,9 @@ name = "Bathynomus"
 version = "0.0.1"
 dependencies = [
   "Django>=6.1",
+  "djangorestframework",
 ]
-requires-python = ">=3.15"
+requires-python = ">=3.12"
 authors = [
   {name = "Luke Christopher Clarke", email = "luke@nearbeach.org"},
 ]
@@ -17,7 +18,8 @@ maintainers = [
 ]
 description = "Bathynomus - An open source quality assurance software"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 keywords = [
   "quality assurance",
   "open source"
@@ -25,7 +27,6 @@ keywords = [
 classifiers = [
   "Development Status :: 3 - Alpha",
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: Apache Software License",
   "Operating System :: OS Independent",
 ]
 
@@ -41,11 +42,12 @@ Homepage = "https://nearbeach.org"
 Documentation = "https://bathynomus.readthedocs.io/en/latest/"
 Repository = "https://github.com/NearBeach/Bathynomus.git"
 
-[project.scripts]
-"manage.py" = "myproject:django_manage"
-
 [tool.django-stubs]
 django_settings_module = "local.settings"
 
-[tool.setuptools]
-packages = ["Bathynomus"]
+[tool.setuptools.packages.find]
+include = ["Bathynomus*"]
+exclude = ["Bathynomus.tests*"]
+
+[tool.setuptools.package-data]
+"*" = ["*.html"]

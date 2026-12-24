@@ -14,16 +14,18 @@ class TestCase(CommonInfo):
         default=uuid.uuid4,
         editable=False,
     )
-    project_id = models.ForeignKey(
+    product = models.ForeignKey(
         Product,
         on_delete=models.CASCADE,
     )
-    folder_id = models.ForeignKey(
+    folder = models.ForeignKey(
         "Folder",
         on_delete=models.CASCADE,
     )
-    current_version_id = models.ForeignKey(
+    current_version = models.ForeignKey(
         "TestCaseVersion",
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
+        related_name="+",
         null=True,
+        blank=True,
     )

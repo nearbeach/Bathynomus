@@ -11,7 +11,7 @@ Bathynomus is an open source quality assurance tool.
 
 The main planned features for Bathynomus are;
 
-* Create projects
+* Create products
 * Create requirements
 * Create test cases
 * Create test plans

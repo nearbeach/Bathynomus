@@ -13,7 +13,7 @@ class TestRun(CommonInfo):
         default=uuid.uuid4,
         editable=False,
     )
-    project_id = models.ForeignKey(
+    product = models.ForeignKey(
         Product,
         on_delete=models.CASCADE,
     )

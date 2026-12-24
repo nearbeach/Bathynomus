@@ -37,7 +37,7 @@ class TagAssignment(CommonInfo):
     class ObjectEnum(models.TextChoices):
         """Class contains enum choices for object enum."""
 
-        PROJECT = "project", _("Project")
+        PRODUCT = "product", _("Product")
         REQUIREMENT = "requirement", _("Requirement")
         TEST_CASE = "test_case", _("Test Case")
         TEST_RUN = "test_run", _("Test Run")
@@ -52,9 +52,7 @@ class TagAssignment(CommonInfo):
         choices=ObjectEnum,
         default=ObjectEnum.REQUIREMENT,
     )
-    object_id = models.IntegerField(
-        default=0,
-    )
+    object_id = models.UUIDField()
 
     class Meta:
         """Meta-definition for TagAssignment table."""

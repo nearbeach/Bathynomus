@@ -14,7 +14,7 @@ class TestCaseVersion(CommonInfo):
         default=uuid.uuid4,
         editable=False,
     )
-    test_case_id = models.ForeignKey(
+    test_case = models.ForeignKey(
         "TestCase",
         on_delete=models.CASCADE,
     )
@@ -42,4 +42,4 @@ class TestCaseVersion(CommonInfo):
 
     class Meta:
         """Meta-information for TestCaseVersion model"""
-        unique_together = ("test_case_id", "version_number")
+        unique_together = ("test_case", "version_number")

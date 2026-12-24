@@ -12,7 +12,7 @@ class TestCaseStep(CommonInfo):
         default=uuid.uuid4,
         editable=False,
     )
-    version_id = models.ForeignKey(
+    version = models.ForeignKey(
         "TestCaseVersion",
         on_delete=models.CASCADE,
     )

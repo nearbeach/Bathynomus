@@ -8,18 +8,22 @@ import uuid
 
 
 class TestCaseResult(CommonInfo):
-    """Class containing fields for Test Case Results."""
+    """
+    Class containing fields for Test Case Results.
+
+    executed_by and executed_at stay empty until the test case has been run.
+    """
 
     id = models.UUIDField(
         primary_key=True,
         default=uuid.uuid4,
         editable=False,
     )
-    run_id = models.ForeignKey(
+    test_run = models.ForeignKey(
         "TestRun",
         on_delete=models.CASCADE,
     )
-    test_case_version_id = models.ForeignKey(
+    test_case_version = models.ForeignKey(
         "TestCaseVersion",
         on_delete=models.CASCADE,
     )
@@ -33,8 +37,12 @@ class TestCaseResult(CommonInfo):
     )
     executed_by = models.ForeignKey(
         settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
+        on_delete=models.PROTECT,
+        related_name="%(class)s_executed_by",
+        null=True,
+        blank=True,
     )
     executed_at = models.DateTimeField(
-        auto_now_add=True,
+        null=True,
+        blank=True,
     )

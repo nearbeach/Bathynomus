@@ -5,7 +5,6 @@ from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
 from Bathynomus.models.abstraction.common_abstractions import CommonInfo
-from Bathynomus.models.document.document import Document
 from Bathynomus.models.permission.group import Group
 from Bathynomus.models.permission.permission_set import PermissionSet
 
@@ -29,7 +28,7 @@ class UserGroup(CommonInfo):
     report_to = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         related_name="report_to",
-        on_delete=models.CASCADE,
+        on_delete=models.SET_NULL,
         null=True,
         blank=True,
     )
@@ -49,30 +48,6 @@ class UserGroup(CommonInfo):
         ]
 
 
-class UserProfilePicture(CommonInfo):
-    """Class contains fields for the User Profile Picture table"""
-
-    username = models.OneToOneField(
-        settings.AUTH_USER_MODEL,
-        on_delete=models.CASCADE,
-        primary_key=True,
-    )
-    document = models.ForeignKey(
-        Document,
-        on_delete=models.CASCADE,
-    )
-
-    def __str__(self) -> str:
-        # Return the document key
-        # TODO - key is a UUID, so str() on this model raises TypeError. Should be str(self.document.key)
-        return self.document.key  # type: ignore[return-value]
-
-    class Meta:
-        """Meta-definition for UserProfilePicture."""
-
-        verbose_name_plural = "User Profile Pictures"
-
-
 class UserSetting(CommonInfo):
     """Class contains fields for the User Setting table"""
 
@@ -80,7 +55,6 @@ class UserSetting(CommonInfo):
         """Class containing the setting types for User Settings."""
 
         DASHBOARD = "DASHBOARD", _("Dashboard")
-        EDIT_KANBAN_BOARD = "EDIT_KANBAN_BOARD", _("Edit Kanban Board")
         SEARCH = "SEARCH", _("Search")
         THEME = "THEME", _("Bathynomus Theme")
 

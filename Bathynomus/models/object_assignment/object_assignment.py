@@ -6,17 +6,14 @@ from django.conf import settings
 from Bathynomus.models.abstraction.common_abstractions import CommonInfo
 from Bathynomus.models.permission.group import Group
 from Bathynomus.models.product import Product
-from Bathynomus.models.test_case.test_case import TestCase
-from Bathynomus.models.test_run.test_run import TestRun
+
 
 class ObjectAssignment(CommonInfo):
     """
     Class containing fields for the Object Assignment table.
 
-    Object permissions are the centralized permissions for all objects
-    - Product
-    - Test Case
-    - Test Run
+    Groups are assigned to products. Everything inside a product (folders, test cases, test runs and their results)
+    takes its access from the product it belongs to.
 
     These permissions are only "ACCESS" permissions.
     The user/group's over-riding permissions determine if
@@ -40,20 +37,6 @@ class ObjectAssignment(CommonInfo):
     product = models.ForeignKey(
         Product,
         on_delete=models.CASCADE,
-        blank=True,
-        null=True,
-    )
-    test_case = models.ForeignKey(
-        TestCase,
-        on_delete=models.CASCADE,
-        blank=True,
-        null=True,
-    )
-    test_run = models.ForeignKey(
-        TestRun,
-        on_delete=models.CASCADE,
-        blank=True,
-        null=True,
     )
 
     class Meta:
