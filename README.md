@@ -21,6 +21,7 @@ Planned for after the minimum viable product;
 * Create requirements
 * Create test plans
 * Create issues/bugs
+* Assign the tests in a test run to testers, with more than one tester on a test to try and replicate a result
 
 ## Installation
 

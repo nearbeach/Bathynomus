@@ -22,7 +22,7 @@ project_copyright: str = '2026, Luke Christopher Clarke'
 author: str = 'Luke Christopher Clarke'
 
 # The full version, including alpha/beta/rc tags
-release = '0.0.1'
+release = '0.0.3'
 
 
 # -- General configuration ---------------------------------------------------
