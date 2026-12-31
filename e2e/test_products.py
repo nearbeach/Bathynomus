@@ -31,6 +31,19 @@ def test_user_only_sees_the_products_of_their_groups(site, log_in, data, live_se
     expect(site.get_by_text("theirs")).to_have_count(0)
 
 
+def test_new_administrator_is_told_how_to_get_access(site, log_in, data, check_accessibility):
+    data.membership.delete()
+    data.user.is_staff = True
+    data.user.save()
+    log_in()
+    expect(site.get_by_text("Under User Groups, choose your user")).to_be_visible()
+    expect(site.get_by_text("Ask an administrator")).to_have_count(0)
+    check_accessibility()
+
+    site.get_by_role("link", name="Go to the administration pages").click()
+    expect(site).to_have_url(re.compile(r"/admin/$"))
+
+
 def test_log_in_goes_back_to_the_page_that_was_asked_for(site, log_in, data, live_server):
     site.goto(f"{live_server.url}/product/{data.ours['product'].pk}")
     log_in()

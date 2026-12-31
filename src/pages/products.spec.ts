@@ -36,6 +36,18 @@ test('only users who can create products get the button for it', async () => {
     expect(creator.wrapper.text()).toContain('New product');
 });
 
+test('an administrator without access is told how to get it, until they have it', async () => {
+    mockApi(list(0));
+    const { wrapper } = await mountPage(ProductList, '/product', [], '/admin/');
+    expect(wrapper.text()).not.toContain('Ask an administrator');
+    expect(wrapper.findAll('ol li')).toHaveLength(3);
+    expect(wrapper.get('[role="status"] a').attributes('href')).toBe('/admin/');
+
+    const withAccess = await mountPage(ProductList, '/product', [ONE], '/admin/');
+    expect(withAccess.wrapper.text()).toContain('Create the first one');
+    expect(withAccess.wrapper.find('ol').exists()).toBe(false);
+});
+
 test('searching starts at the first page', async () => {
     const mock = mockApi(list(60, 'Whelk'));
     const { wrapper, router } = await mountPage(ProductList, '/product?page=2');

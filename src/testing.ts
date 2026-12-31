@@ -17,11 +17,21 @@ export function mockApi(...answers: { status: number; data?: unknown }[]) {
     return mock;
 }
 
-/** Mount a page at a url, for a user who can create products for the groups */
-export async function mountPage(page: Component, url: string, groups: GroupOption[] = []) {
+/** Mount a page at a url, for a user who can create products for the groups. Only administrators have an adminUrl */
+export async function mountPage(
+    page: Component,
+    url: string,
+    groups: GroupOption[] = [],
+    adminUrl: string | null = null
+) {
     const pinia = createPinia();
     setActivePinia(pinia);
-    useSessionStore().session = { username: 'tester', name: 'Tester', admin_url: null, product_creation_groups: groups };
+    useSessionStore().session = {
+        username: 'tester',
+        name: 'Tester',
+        admin_url: adminUrl,
+        product_creation_groups: groups,
+    };
 
     const router = createRouter({ history: createMemoryHistory(), routes });
     await router.push(url);

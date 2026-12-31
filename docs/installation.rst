@@ -78,11 +78,23 @@ Use PostgreSQL
 A new Django project uses SQLite, which is fine for trying Bathynomus out. Use PostgreSQL 15 or newer when several
 people work in it at the same time.
 
+First create a database user and a database, both called ``bathynomus``. ``createuser`` asks for a new password for the
+database user. On Linux, put ``sudo -u postgres`` in front of both commands.
+
+.. code-block:: bash
+
+   createuser --pwprompt bathynomus
+   createdb --owner bathynomus bathynomus
+
+Then install the package Django needs for PostgreSQL. The last line waits for you to type the same password, so it does not
+end up in a file. Do that again in every new terminal.
+
 .. code-block:: bash
 
    venv/bin/pip install "psycopg[binary]"
+   read -rs DATABASE_PASSWORD && export DATABASE_PASSWORD
 
-Then change ``DATABASES`` in ``site_settings/settings.py``, and run ``migrate`` and ``createsuperuser`` again:
+Now change ``DATABASES`` in ``site_settings/settings.py``, and run ``migrate`` and ``createsuperuser`` again:
 
 .. code-block:: python
 

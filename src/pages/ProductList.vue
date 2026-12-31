@@ -23,6 +23,8 @@ const searchText = ref('');
 const products = ref<ProductList | null>(null);
 const hasFailed = ref(false);
 const canCreate = computed(() => (sessionStore.session?.product_creation_groups.length ?? 0) > 0);
+/** Only for users who can use the administration pages */
+const adminUrl = computed(() => sessionStore.session?.admin_url ?? null);
 
 let lastRequest = 0;
 
@@ -87,9 +89,18 @@ watch(
     <p v-else-if="products === null" class="muted">{{ t('app.loading') }}</p>
     <div v-else-if="products.results.length === 0" class="panel" role="status">
         <template v-if="search">{{ t('product_list.no_results', { search }) }}</template>
-        <template v-else>
+        <template v-else-if="canCreate || adminUrl === null">
             {{ t('product_list.empty') }}
             {{ canCreate ? t('product_list.empty_create') : t('product_list.empty_ask') }}
+        </template>
+        <template v-else>
+            {{ t('product_list.empty') }} {{ t('product_list.empty_admin') }}
+            <ol>
+                <li>{{ t('product_list.empty_admin_group') }}</li>
+                <li>{{ t('product_list.empty_admin_permission_set') }}</li>
+                <li>{{ t('product_list.empty_admin_user_group') }}</li>
+            </ol>
+            <a :href="adminUrl">{{ t('product_list.empty_admin_link') }}</a>
         </template>
     </div>
     <template v-else>
