@@ -9,6 +9,14 @@
     --app-danger: #a61b1b;
     --app-success: #17653a;
     --app-width: 60rem;
+
+    /* The results of a test run. Always shown together with a symbol and a label, as the colours alone are too alike
+       for people who are colour blind */
+    --app-status-1: #2a78d6;
+    --app-status-2: #0a7a3c;
+    --app-status-3: #d9363a;
+    --app-status-4: #c98000;
+    --app-status-5: #6b7785;
 }
 
 /*
@@ -179,4 +187,27 @@ a {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem 1rem;
+}
+
+/* Tables scroll inside their own panel when the screen is too narrow */
+.table {
+    padding: 0.5rem 1rem 1rem;
+    overflow-x: auto;
+
+    > table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    :is(th, td) {
+        padding: 0.625rem 0.75rem 0.625rem 0;
+        border-bottom: 1px solid var(--app-border);
+        text-align: left;
+        vertical-align: top;
+    }
+
+    .name {
+        min-width: 8rem;
+        overflow-wrap: anywhere;
+    }
 }

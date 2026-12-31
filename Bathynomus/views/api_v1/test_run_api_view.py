@@ -1,0 +1,63 @@
+"""Module providing the api for test runs and their results"""
+
+from rest_framework import status, viewsets
+from rest_framework.response import Response
+
+from Bathynomus.decorators.check_user_permissions.object_permission import object_permission
+from Bathynomus.services.TestRunService import TestRunService
+from Bathynomus.utils.api.get_user_level import has_additive_permission
+from Bathynomus.utils.enums.permission_enum import PermissionLevel
+from Bathynomus.views.api_v1.base import ApiMixin
+
+
+class TestRunViewSet(ApiMixin, viewsets.GenericViewSet):
+    """Class handling crud for the test runs of a product"""
+
+    @object_permission(PermissionLevel.READ_ONLY)
+    def list(self, request, product_id, user_level):
+        service = TestRunService(request.user)
+        page = self.paginate_queryset(service.get_list(product_id))
+        response = self.get_paginated_response(service.serialize_list(page))
+        response.data.update({"product": service.get_product(product_id), "user_level": user_level})
+        return response
+
+    @object_permission(PermissionLevel.ADD_AND_EDIT)
+    def create(self, request, product_id, user_level):
+        data = TestRunService(request.user).create(product_id, request.data)
+        return Response({**data, "user_level": user_level}, status=status.HTTP_201_CREATED)
+
+    @object_permission(PermissionLevel.READ_ONLY)
+    def retrieve(self, request, product_id, pk, user_level):
+        return Response({**TestRunService(request.user).retrieve(pk), "user_level": user_level})
+
+    @object_permission(PermissionLevel.EDIT_ONLY)
+    def partial_update(self, request, product_id, pk, user_level):
+        return Response({**TestRunService(request.user).update(pk, request.data), "user_level": user_level})
+
+    @object_permission(PermissionLevel.FULL_PERMISSION)
+    def destroy(self, request, product_id, pk, user_level):
+        TestRunService(request.user).delete(pk)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class TestCaseResultViewSet(ApiMixin, viewsets.GenericViewSet):
+    """
+    Class handling the results of a test run. The list of results comes with the test run
+
+    Users with the additive test_run_note permission can read a test run, and write notes, but not set the status.
+    """
+
+    @object_permission(PermissionLevel.READ_ONLY)
+    def retrieve(self, request, product_id, test_run_id, pk, user_level):
+        return Response({
+            **TestRunService.retrieve_result(pk),
+            "can_write_notes": user_level >= PermissionLevel.EDIT_ONLY or has_additive_permission(
+                request.user, "test_run", "test_run_note", product_id,
+            ),
+            "user_level": user_level,
+        })
+
+    @object_permission(PermissionLevel.EDIT_ONLY, additive_permission="test_run_note")
+    def partial_update(self, request, product_id, test_run_id, pk, user_level):
+        data = TestRunService(request.user).update_result(pk, request.data, user_level)
+        return Response({**data, "can_write_notes": True, "user_level": user_level})

@@ -1,15 +1,15 @@
 <script setup lang="ts">
 import { useI18n } from 'petite-vue-i18n';
+import { formatDate } from '@/composables/dates';
 import type { VersionSummary } from '@/composables/testCases';
 
 defineProps<{ id: string; versions: VersionSummary[]; current: string }>();
 
 const { t } = useI18n();
-const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle: 'medium', timeStyle: 'short' });
 
 function getDetails(version: VersionSummary): string {
     return t('test_case_page.by', {
-        date: dateFormat.format(new Date(version.date_created)),
+        date: formatDate(version.date_created),
         name: version.created_by,
     });
 }

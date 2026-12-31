@@ -34,7 +34,6 @@ NOTES
 -- PRODUCT TEST RUN --
 /api/v1/product/<product_id>/test_run
 /api/v1/product/<product_id>/test_run/<test_run_id>
-/api/v1/product/<product_id>/test_run/<test_run_id>/test_case_result
 /api/v1/product/<product_id>/test_run/<test_run_id>/test_case_result/<test_case_result_id>
 
 

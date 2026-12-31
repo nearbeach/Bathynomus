@@ -6,14 +6,18 @@ defineProps<{ id: string }>();
 
 const { t } = useI18n();
 const route = useRoute();
+const isIn = (section: string) => String(route.name).includes(section);
 </script>
 
 <template>
     <nav :aria-label="t('product_nav.label')">
         <RouterLink :to="{ name: 'product', params: { id } }">{{ t('product_nav.details') }}</RouterLink>
-        <!-- Also when looking at one test case -->
-        <RouterLink :class="{ active: route.name !== 'product' }" :to="{ name: 'test-cases', params: { id } }">{{
+        <!-- The tab is also active when looking at one test case or test run -->
+        <RouterLink :class="{ active: isIn('test-case') }" :to="{ name: 'test-cases', params: { id } }">{{
             t('product_nav.test_cases')
+        }}</RouterLink>
+        <RouterLink :class="{ active: isIn('test-run') }" :to="{ name: 'test-runs', params: { id } }">{{
+            t('product_nav.test_runs')
         }}</RouterLink>
     </nav>
 </template>

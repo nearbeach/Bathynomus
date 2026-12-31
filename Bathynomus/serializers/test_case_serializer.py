@@ -3,6 +3,7 @@ from rest_framework import serializers
 from Bathynomus.models.test_case.test_case import TestCase
 from Bathynomus.models.test_case.test_case_step import TestCaseStep
 from Bathynomus.models.test_case.test_case_version import TestCaseVersion
+from Bathynomus.utils.api.get_user_name import get_user_name
 
 
 class TestCaseStepSerializer(serializers.ModelSerializer):
@@ -24,7 +25,7 @@ class TestCaseVersionSummarySerializer(serializers.ModelSerializer):
         fields = ["id", "version_number", "title", "change_note", "created_by", "date_created"]
 
     def get_created_by(self, version) -> str:
-        return version.creation_user.get_full_name() or version.creation_user.get_username()
+        return get_user_name(version.creation_user)
 
 
 class TestCaseVersionSerializer(TestCaseVersionSummarySerializer):

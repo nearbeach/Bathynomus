@@ -33,3 +33,19 @@ export async function mountPage(page: Component, url: string, groups: GroupOptio
     await flushPromises();
     return { wrapper, router };
 }
+
+type Answer = { status: number; data?: unknown };
+
+/** Answer by url, as these pages make more than one call at the same time */
+export function mockUrls(answers: Record<string, Answer | (() => Answer)>) {
+    return vi.spyOn(globalThis, 'fetch').mockImplementation((input, init) => {
+        const call = `${init?.method ?? 'GET'} ${String(input).replace('/api/v1/', '')}`;
+        const key = Object.keys(answers).find((start) => call.startsWith(start));
+        if (key === undefined) {
+            throw new Error(`No answer for ${call}`);
+        }
+        const answer = answers[key]!;
+        const { status, data } = typeof answer === 'function' ? answer() : answer;
+        return Promise.resolve(data === undefined ? new Response(null, { status }) : Response.json(data, { status }));
+    });
+}

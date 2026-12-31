@@ -188,27 +188,4 @@ watch(search, () => (searchText.value = search.value), { immediate: true });
         }
     }
 }
-
-.table {
-    padding: 0.5rem 1rem 1rem;
-    overflow-x: auto;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-th,
-td {
-    padding: 0.625rem 0.75rem 0.625rem 0;
-    border-bottom: 1px solid var(--app-border);
-    text-align: left;
-    vertical-align: top;
-}
-
-.name {
-    min-width: 8rem;
-    overflow-wrap: anywhere;
-}
 </style>

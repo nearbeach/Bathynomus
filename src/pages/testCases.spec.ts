@@ -4,26 +4,10 @@ import { goToLogin } from '@/composables/navigation';
 import TestCaseList from '@/pages/TestCaseList.vue';
 import TestCaseNew from '@/pages/TestCaseNew.vue';
 import TestCasePage from '@/pages/TestCasePage.vue';
-import { mountPage } from '@/testing';
+import { mockUrls, mountPage } from '@/testing';
 
 vi.mock('@/composables/navigation', async (original) => ({ ...(await original<object>()), goToLogin: vi.fn() }));
 beforeEach(() => vi.mocked(goToLogin).mockClear());
-
-type Answer = { status: number; data?: unknown };
-
-/** Answer by url, as these pages make more than one call at the same time */
-function mockUrls(answers: Record<string, Answer | (() => Answer)>) {
-    return vi.spyOn(globalThis, 'fetch').mockImplementation((input, init) => {
-        const call = `${init?.method ?? 'GET'} ${String(input).replace('/api/v1/', '')}`;
-        const key = Object.keys(answers).find((start) => call.startsWith(start));
-        if (key === undefined) {
-            throw new Error(`No answer for ${call}`);
-        }
-        const answer = answers[key]!;
-        const { status, data } = typeof answer === 'function' ? answer() : answer;
-        return Promise.resolve(data === undefined ? new Response(null, { status }) : Response.json(data, { status }));
-    });
-}
 
 const FOLDERS = [
     { id: 'f1', product: 'p', folder_name: 'Login', parent_folder: null },
