@@ -10,6 +10,7 @@ import TestCaseVersion from '@/pages/TestCaseVersion.vue';
 import TestRunList from '@/pages/TestRunList.vue';
 import TestRunNew from '@/pages/TestRunNew.vue';
 import TestRunPage from '@/pages/TestRunPage.vue';
+import TestRunReport from '@/pages/TestRunReport.vue';
 import TestRunResult from '@/pages/TestRunResult.vue';
 
 export const routes: RouteRecordRaw[] = [
@@ -29,6 +30,7 @@ export const routes: RouteRecordRaw[] = [
     { path: '/product/:id/test_run', name: 'test-runs', component: TestRunList, props: true },
     { path: '/product/:id/test_run/new', name: 'new-test-run', component: TestRunNew, props: true },
     { path: '/product/:id/test_run/:runId', name: 'test-run', component: TestRunPage, props: true },
+    { path: '/product/:id/test_run/:runId/report', name: 'test-run-report', component: TestRunReport, props: true },
     {
         path: '/product/:id/test_run/:runId/result/:resultId',
         name: 'test-run-result',

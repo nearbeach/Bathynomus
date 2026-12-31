@@ -1,9 +1,13 @@
 """Module providing the api for test runs and their results"""
 
+from django.http import HttpResponse
+from django.utils.http import content_disposition_header
 from rest_framework import status, viewsets
+from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from Bathynomus.decorators.check_user_permissions.object_permission import object_permission
+from Bathynomus.services.ReportService import ReportService
 from Bathynomus.services.TestRunService import TestRunService
 from Bathynomus.utils.api.get_user_level import has_additive_permission
 from Bathynomus.utils.enums.permission_enum import PermissionLevel
@@ -38,6 +42,14 @@ class TestRunViewSet(ApiMixin, viewsets.GenericViewSet):
     def destroy(self, request, product_id, pk, user_level):
         TestRunService(request.user).delete(pk)
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+    @action(detail=True)
+    @object_permission(PermissionLevel.READ_ONLY)
+    def csv(self, request, product_id, pk, user_level):
+        """Download the results as a file for a spreadsheet"""
+        response = HttpResponse(ReportService.get_csv(pk), content_type="text/csv; charset=utf-8")
+        response["Content-Disposition"] = content_disposition_header(True, ReportService.get_file_name(pk))
+        return response
 
 
 class TestCaseResultViewSet(ApiMixin, viewsets.GenericViewSet):

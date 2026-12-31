@@ -180,5 +180,13 @@
   "result_page.save_next": "Save and next",
   "result_page.saving": "Saving…",
   "result_page.saved": "Saved.",
-  "result_page.executed": "{status} on {date} by {name}"
+  "result_page.executed": "{status} on {date} by {name}",
+  "test_run_page.report": "Report",
+  "report.title": "Report: {title}",
+  "report.failures": "Failed test cases",
+  "report.no_failures": "No test cases have failed.",
+  "report.no_failures_yet": "No test cases have failed so far.",
+  "report.no_notes": "No notes.",
+  "report.download": "Download as CSV",
+  "report.version": "version {version}"
 }

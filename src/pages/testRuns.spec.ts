@@ -4,6 +4,7 @@ import { goToLogin } from '@/composables/navigation';
 import TestRunList from '@/pages/TestRunList.vue';
 import TestRunNew from '@/pages/TestRunNew.vue';
 import TestRunPage from '@/pages/TestRunPage.vue';
+import TestRunReport from '@/pages/TestRunReport.vue';
 import TestRunResult from '@/pages/TestRunResult.vue';
 import { mockUrls, mountPage } from '@/testing';
 
@@ -130,6 +131,33 @@ test.each([
     expect(wrapper.text().includes('Every test case has a result.')).toBe(!statuses.includes(0));
 });
 
+test('the report has the figures and only the failures', async () => {
+    const data = run(1, [2, 3, 4, 0]).data;
+    data.results[1]!.notes = 'It crashed';
+    data.results[2]!.notes = 'No server';
+    mockUrls({ [`GET ${RUNS}r/`]: { status: 200, data } });
+    const { wrapper } = await mountPage(TestRunReport, '/product/p/test_run/r/report');
+    expect(wrapper.get('h1').text()).toBe('Report: Sprint 1');
+    expect(wrapper.findAll('dl dd:first-of-type').map((item) => item.text())).toEqual(['2', '0', '1', '0', '0', '0', '100%']);
+    expect(wrapper.get('ul').text()).toContain('Case 1');
+    expect(wrapper.get('ul').text()).toContain('It crashed');
+    expect(wrapper.get('ul').text()).not.toContain('Case 2');
+    expect(wrapper.get('a[download]').attributes('href')).toBe('/api/v1/product/p/test_run/r/csv/');
+});
+
+test.each([
+    ['part finished', [2, 0], { finished: 1, total: 2, pass_rate: 100, progress: 50 }, 'have failed so far.', '100%'],
+    ['nothing run', [0], { finished: 0, total: 1, pass_rate: null, progress: 0 }, 'have failed so far.', 'No results yet'],
+    ['finished', [2], { finished: 1, total: 1, pass_rate: 100, progress: 100 }, 'have failed.', '100%'],
+    ['empty', [], { finished: 0, total: 0, pass_rate: null, progress: null }, 'have failed.', 'No results yet'],
+])('a report without failures: %s', async (_, statuses, figures, text, passRate) => {
+    const { data } = run(1, statuses);
+    mockUrls({ [`GET ${RUNS}r/`]: { status: 200, data: { ...data, summary: { counts: {}, ...figures } } } });
+    const { wrapper } = await mountPage(TestRunReport, '/product/p/test_run/r/report');
+    expect(wrapper.text()).toContain(text);
+    expect(wrapper.text()).toContain(passRate);
+});
+
 test('save and next goes to the next open test case, and then back to the test run', async () => {
     const mock = mockUrls({
         [`GET ${RUNS}r/test_case_result/r1/`]: result('r1'),
@@ -189,7 +217,7 @@ test.each([
 test('no access and an expired session', async () => {
     const pages = [
         [TestRunList, '/product/p/test_run'], [TestRunNew, '/product/p/test_run/new'],
-        [TestRunPage, '/product/p/test_run/r'], [TestRunResult, '/product/p/test_run/r/result/r1'],
+        [TestRunPage, '/product/p/test_run/r'], [TestRunReport, '/product/p/test_run/r/report'], [TestRunResult, '/product/p/test_run/r/result/r1'],
     ] as const;
     mockUrls({ GET: { status: 403, data: {} } });
     for (const [page, url] of pages) {

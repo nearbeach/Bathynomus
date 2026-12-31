@@ -167,6 +167,9 @@ onMounted(load);
                     }}</RouterLink
                 >
                 <strong v-else-if="!nextOpen && testRun.summary.total > 0">{{ t('test_run_page.all_done') }}</strong>
+                <RouterLink :to="{ name: 'test-run-report', params: { id, runId } }">{{
+                    t('test_run_page.report')
+                }}</RouterLink>
                 <button v-if="testRun.user_level >= EDIT_LEVEL" class="text-button" type="button" @click="edit">
                     {{ t('test_run_page.edit') }}
                 </button>

@@ -1,3 +1,4 @@
+import csv
 import re
 
 import pytest
@@ -71,6 +72,24 @@ def test_a_full_run(test_runs):
     expect(page.get_by_text(re.compile("Passed on .* by tester"))).to_be_visible()
 
 
+def test_report(test_runs, data):
+    page = test_runs
+    result = data.ours["test_case_result"]
+    TestCaseResult.objects.filter(pk=result.pk).update(status=3, notes="Crasht bij é", executed_by=data.user)
+    page.get_by_role("link", name="ours", exact=True).click()
+    page.get_by_role("link", name="Report").click()
+    expect(page.get_by_role("heading", name="Report: ours")).to_be_visible()
+    expect(page.get_by_text("1 of 1 finished (100%)")).to_be_visible()
+    expect(page.get_by_text("0%", exact=True)).to_be_visible()
+    expect(page.get_by_text("Crasht bij é")).to_be_visible()
+
+    with page.expect_download() as download:
+        page.get_by_role("link", name="Download as CSV").click()
+    assert download.value.suggested_filename == "ours.csv"
+    rows = list(csv.reader(open(download.value.path(), encoding="utf-8-sig", newline="")))
+    assert rows[1] == ["ours", "1", "Normal", "Manual", "Failed", "Crasht bij é", "tester", ""]
+
+
 def test_unsaved_result(test_runs, data):
     page = test_runs
     page.get_by_role("link", name="ours", exact=True).click()
@@ -131,6 +150,10 @@ def test_accessibility(test_runs, check_accessibility, width):
     page.get_by_role("link", name="ours", exact=True).click()
     expect(page.get_by_text("0 of 1 finished (0%)")).to_be_visible()
     check_accessibility()
+    page.get_by_role("link", name="Report").click()
+    expect(page.get_by_role("heading", name="Report: ours")).to_be_visible()
+    check_accessibility()
+    page.get_by_role("link", name="Back to ours").click()
     page.get_by_role("link", name="Start testing").click()
     page.get_by_role("radio", name="Blocked").check()
     check_accessibility()

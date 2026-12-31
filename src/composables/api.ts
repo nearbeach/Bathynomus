@@ -13,6 +13,7 @@ export interface Page<T> {
     results: T[];
 }
 
+export const API_URL = '/api/v1/';
 export const PAGE_SIZE = 25;
 
 /** The permission levels of Bathynomus */
@@ -28,7 +29,7 @@ export function getCsrfToken(): string {
 /** Call the Bathynomus api. This never throws, so the caller only has to look at the status. */
 export async function callApi<T>(path: string, method = 'GET', body?: unknown): Promise<ApiResponse<T>> {
     try {
-        const response = await fetch(`/api/v1/${path}`, {
+        const response = await fetch(API_URL + path, {
             method,
             headers: {
                 Accept: 'application/json',
