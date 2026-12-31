@@ -40,18 +40,20 @@ class FolderService:
         check_product_level(self.user, "folder", ("product", product.pk), PermissionLevel.ADD_AND_EDIT)
 
         with transaction.atomic():
-            self._check_parent(serializer.validated_data.get("parent_folder"), product.pk)
+            parents = self._lock_folders(product.pk)
+            self._check_parent(serializer.validated_data.get("parent_folder"), parents)
             serializer.save(creation_user=self.user, change_user=self.user)
         return serializer.data
 
     def update(self, folder_id: UUID | str, data: dict) -> dict:
         """Rename a folder, or move it into another folder of the same product"""
         with transaction.atomic():
-            folder = Folder.objects.select_for_update().get(pk=folder_id, is_deleted=False)
+            parents = self._lock_folders(Folder.objects.values_list("product_id", flat=True).get(pk=folder_id))
+            folder = Folder.objects.get(pk=folder_id, is_deleted=False)
             serializer = FolderSerializer(folder, data=data, partial=True)
             serializer.is_valid(raise_exception=True)
             if "parent_folder" in serializer.validated_data:
-                self._check_parent(serializer.validated_data["parent_folder"], folder.product_id, folder)
+                self._check_parent(serializer.validated_data["parent_folder"], parents, folder)
             serializer.save(change_user=self.user)
         return serializer.data
 
@@ -72,17 +74,30 @@ class FolderService:
             )
 
     @staticmethod
-    def _check_parent(parent: Folder | None, product_id: UUID, folder: Folder | None = None) -> None:
+    def _lock_folders(product_id: UUID) -> dict[UUID, UUID | None]:
+        """
+        Lock every folder in the product, and get the parent of each one
+
+        Two moves at the same time could otherwise put two folders inside each other. The order has to be the same
+        every time, or the two could keep waiting for each other.
+        """
+        return dict(
+            Folder.objects.select_for_update().filter(
+                product_id=product_id,
+                is_deleted=False,
+            ).order_by("pk").values_list("pk", "parent_folder_id")
+        )
+
+    @staticmethod
+    def _check_parent(
+        parent: Folder | None,
+        parents: dict[UUID, UUID | None],
+        folder: Folder | None = None,
+    ) -> None:
         """Check that the parent is in the same product, and is not the folder itself or anything inside it"""
         if parent is None:
             return
 
-        # Lock every folder in the product, so two moves at the same time can not make a loop
-        parents = dict(
-            Folder.objects.select_for_update().filter(product_id=product_id, is_deleted=False).values_list(
-                "pk", "parent_folder_id",
-            )
-        )
         if parent.pk not in parents:
             raise ValidationError({"parent_folder": ["This folder is not in the same product."]})
 

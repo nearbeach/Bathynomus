@@ -72,14 +72,14 @@ class ReportTests(BathynomusData, TestCase):
     def test_csv(self):
         self.add_result("b, \"quoted\"", status=0)
         self.add_result(
-            "=1+1", status=3, notes="Line 1\nLine 2, é", executed_by=self.user,
+            "=1+1", status=3, notes="=1+1\nLine 2, é", executed_by=self.user,
             executed_at=datetime(2026, 12, 31, 9, 5, tzinfo=UTC),
         )
         rows = self.get_rows()
         self.assertEqual(rows[0][0], "Test case")
         self.assertEqual([row[0] for row in rows[1:]], ["'=1+1", 'b, "quoted"'])
         self.assertEqual(
-            rows[1][2:], ["Normal", "Manual", "Failed", "Line 1\nLine 2, é", "tester", "2026-12-31 09:05:00"],
+            rows[1][2:], ["Normal", "Manual", "Failed", "'=1+1\nLine 2, é", "tester", "2026-12-31 09:05:00"],
         )
         self.assertEqual(rows[2][4:], ["Not Run", "", "", ""])
 

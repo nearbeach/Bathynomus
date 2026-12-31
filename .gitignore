@@ -6,3 +6,5 @@ Bathynomus.egg-info/
 db.sqlite3
 node_modules/
 Bathynomus/static/Bathynomus/
+.env
+docs/_build/
