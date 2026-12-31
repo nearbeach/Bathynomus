@@ -22,3 +22,13 @@ class LoginThrottle(SimpleRateThrottle):
             "scope": self.scope,
             "ident": sha256(str(username).strip().lower().encode()).hexdigest(),
         }
+
+
+class PasswordThrottle(SimpleRateThrottle):
+    """Slows down guessing the current password of a user, for somebody who finds their browser logged in"""
+
+    rate = "10/min"
+    scope = "password"
+
+    def get_cache_key(self, request, view):
+        return self.cache_format % {"scope": self.scope, "ident": request.user.pk}

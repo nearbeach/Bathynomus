@@ -1,6 +1,15 @@
 Using Bathynomus
 ================
 
+Your account
+------------
+
+Go to *Account*, at the top of every page, to change your password. This logs you out everywhere else. Do this the first
+time you log in, as an administrator chose the password you were given.
+
+If you forgot your password, ask an administrator for a new one.
+
+
 Products
 --------
 

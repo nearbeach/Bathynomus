@@ -23,6 +23,7 @@ async function logOut() {
                 <a v-if="session.admin_url" :href="session.admin_url">{{ t('app.administration') }}</a>
             </nav>
             <span class="user">{{ session.name }}</span>
+            <RouterLink to="/account">{{ t('app.account') }}</RouterLink>
             <button type="button" @click="logOut">{{ t('app.log_out') }}</button>
         </div>
         <p v-if="hasFailed" class="failed" role="alert">{{ t('app.error') }}</p>
@@ -50,6 +51,12 @@ nav {
     display: flex;
     flex: 1;
     gap: 0.25rem;
+
+    /* A row of its own on a phone, below the name of the app and the links about the user */
+    @media (max-width: 40rem) {
+        order: 1;
+        flex-basis: 100%;
+    }
 }
 
 a,
@@ -70,6 +77,7 @@ button {
 }
 
 .brand {
+    margin-right: auto;
     padding-left: 0;
     font-size: 1.125rem;
     font-weight: 700;

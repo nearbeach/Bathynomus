@@ -1,6 +1,6 @@
-"""Module providing the api for logging in and out, and for who is logged in"""
+"""Module providing the api for logging in and out, for who is logged in, and for their password"""
 
-from django.contrib.auth import authenticate, login, logout
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from django.urls import NoReverseMatch, reverse
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import csrf_protect
@@ -9,9 +9,9 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from Bathynomus.serializers.session_serializer import LoginSerializer
+from Bathynomus.serializers.session_serializer import LoginSerializer, PasswordSerializer
 from Bathynomus.services.ProductService import ProductService
-from Bathynomus.utils.api.login_throttle import LoginThrottle
+from Bathynomus.utils.api.login_throttle import LoginThrottle, PasswordThrottle
 from Bathynomus.views.api_v1.base import ApiMixin
 
 
@@ -65,4 +65,21 @@ class SessionView(ApiMixin, APIView):
     def delete(self, request):
         """Log out"""
         logout(request)
+        return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+class PasswordView(ApiMixin, APIView):
+    """Class handling the password of the user who is logged in"""
+
+    throttle_classes = [PasswordThrottle]
+
+    def post(self, request):
+        """Change the password. This ends every other session of the user"""
+        serializer = PasswordSerializer(data=request.data, context={"user": request.user})
+        serializer.is_valid(raise_exception=True)
+
+        request.user.set_password(serializer.validated_data["new_password"])
+        request.user.save(update_fields=["password"])
+        # Without this, the user would be logged out here as well
+        update_session_auth_hash(request, request.user)
         return Response(status=status.HTTP_204_NO_CONTENT)

@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
+import AccountPage from '@/pages/AccountPage.vue';
 import NotFound from '@/pages/NotFound.vue';
 import ProductList from '@/pages/ProductList.vue';
 import ProductNew from '@/pages/ProductNew.vue';
@@ -15,6 +16,7 @@ import TestRunResult from '@/pages/TestRunResult.vue';
 
 export const routes: RouteRecordRaw[] = [
     { path: '/', redirect: { name: 'products' } },
+    { path: '/account', name: 'account', component: AccountPage },
     { path: '/product', name: 'products', component: ProductList },
     { path: '/product/new', name: 'new-product', component: ProductNew },
     { path: '/product/:id', name: 'product', component: ProductPage, props: true },

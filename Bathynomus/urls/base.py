@@ -24,6 +24,7 @@ NOTES
 
 -- SESSION --
 /api/v1/session  (GET who is logged in, POST log in, DELETE log out)
+/api/v1/session/password  (POST change your own password)
 
 -- PRODUCT --
 /api/v1/product

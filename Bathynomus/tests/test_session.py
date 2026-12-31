@@ -86,6 +86,80 @@ class SessionTests(BathynomusData, TestCase):
         self.assertEqual(self.client.get(URL).data["admin_url"], "/admin/")
 
 
+# The real password hasher is slow on purpose. The rules are the ones of a new Django project
+@override_settings(
+    PASSWORD_HASHERS=["django.contrib.auth.hashers.MD5PasswordHasher"],
+    AUTH_PASSWORD_VALIDATORS=[
+        {"NAME": f"django.contrib.auth.password_validation.{name}"}
+        for name in ("UserAttributeSimilarityValidator", "MinimumLengthValidator", "NumericPasswordValidator")
+    ],
+)
+class PasswordTests(BathynomusData, TestCase):
+    def setUp(self):
+        super().setUp()
+        cache.clear()  # The attempts are counted in the cache
+        self.password, self.new_password = secrets.token_urlsafe(), secrets.token_urlsafe()
+        self.user.set_password(self.password)
+        self.user.save()
+        self.client = APIClient()
+        self.client.force_login(self.user)
+
+    def change(self, client=None, **data):
+        data = {"current_password": self.password, "new_password": self.new_password, **data}
+        return (client or self.client).post(f"{URL}password/", data, format="json")
+
+    def assert_password(self, password):
+        self.user.refresh_from_db()
+        self.assertTrue(self.user.check_password(password))
+
+    def test_change_password(self):
+        elsewhere = APIClient()
+        elsewhere.force_login(self.user)
+        self.assertEqual(elsewhere.get(URL).status_code, 200)
+
+        self.assertEqual(self.change().status_code, 204)
+        self.assert_password(self.new_password)
+        self.assertEqual(self.client.get(URL).status_code, 200)
+        self.assertEqual(elsewhere.get(URL).status_code, 401)
+
+    def test_spaces_are_part_of_the_password(self):
+        password = f" {self.new_password} "
+        self.assertEqual(self.change(new_password=password).status_code, 204)
+        self.assert_password(password)
+
+    def test_needs_the_current_password(self):
+        for current in ("wrong", ""):
+            with self.subTest(current=current):
+                response = self.change(current_password=current)
+                self.assertEqual((response.status_code, set(response.data)), (400, {"current_password"}))
+        self.assert_password(self.password)
+
+    def test_new_password_follows_the_rules_of_the_site(self):
+        for new_password in ("short", "1234567890123", "tester123", ""):
+            with self.subTest(new_password=new_password):
+                response = self.change(new_password=new_password)
+                self.assertEqual((response.status_code, set(response.data)), (400, {"new_password"}))
+        self.assert_password(self.password)
+
+    def test_needs_a_login_and_the_csrf_token(self):
+        self.assertEqual(self.change(APIClient()).status_code, 401)
+
+        client = APIClient(enforce_csrf_checks=True)
+        client.force_login(self.user)
+        self.assertEqual(self.change(client).status_code, 403)
+        self.assert_password(self.password)
+
+    def test_guessing_the_current_password_is_slowed_down(self):
+        for _ in range(10):
+            self.change(current_password="wrong")
+        self.assertEqual(self.change().status_code, 429)
+        self.assert_password(self.password)
+
+        other = APIClient()
+        other.force_login(self.owner)
+        self.assertEqual(self.change(other).status_code, 400)
+
+
 class PageTests(BathynomusData, TestCase):
     def test_application_needs_a_login(self):
         self.assertRedirects(self.client.get("/product/1"), "/login/?next=/product/1")

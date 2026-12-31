@@ -16,7 +16,8 @@ Now go to http://localhost:8000 and create your first product. The group you cho
 Add more people
 ---------------
 
-1. Under *Users*, add the user with a username and password.
+1. Under *Users*, add the user with a username and password. They can change the password themselves, under *Account*. If
+   they forget it, you can set a new one here.
 2. Under *User Groups*, add them to a group, with the permission set that says what they can do.
 
 Somebody can be in more than one group, with a different permission set in each.
