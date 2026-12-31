@@ -2,6 +2,8 @@ import { fileURLToPath, URL } from 'node:url';
 import vue from '@vitejs/plugin-vue';
 import { defineConfig } from 'vitest/config';
 
+const root = fileURLToPath(new URL('./', import.meta.url));
+
 export default defineConfig(({ command }) => ({
     // The dev server uses the same path as Django. The build uses relative paths, so it works with any STATIC_URL
     base: command === 'serve' ? '/static/Bathynomus/' : './',
@@ -28,7 +30,8 @@ export default defineConfig(({ command }) => ({
         port: 5173,
         strictPort: true,
         watch: {
-            ignored: ['**/venv/**', '**/__pycache__/**', '**/Bathynomus/**', '**/docs/**'],
+            // Full paths, as the project itself is usually in a folder called Bathynomus too
+            ignored: ['venv', 'Bathynomus', 'docs'].map((folder) => `${root}${folder}/**`),
         },
     },
     test: {
