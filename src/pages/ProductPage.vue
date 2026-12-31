@@ -3,9 +3,10 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'petite-vue-i18n';
 import { WlkButton } from 'whelk-ui';
 import ProductForm from '@/components/ProductForm.vue';
-import { callApi, type FieldErrors } from '@/composables/api';
+import ProductNav from '@/components/ProductNav.vue';
+import { callApi, EDIT_LEVEL, type FieldErrors } from '@/composables/api';
 import { goToLogin } from '@/composables/navigation';
-import { EDIT_LEVEL, getProduct, type ProductDetails } from '@/composables/products';
+import { getProduct, type ProductDetails } from '@/composables/products';
 import { usePageTitle } from '@/composables/usePageTitle';
 import NotFound from '@/pages/NotFound.vue';
 
@@ -81,6 +82,7 @@ onMounted(load);
     </div>
     <p v-else-if="product === null" class="muted">{{ t('app.loading') }}</p>
     <template v-else>
+        <ProductNav :id="product.id" />
         <h1>{{ product.title }}</h1>
         <div role="alert">
             <p v-if="message" class="message failed">{{ message }}</p>

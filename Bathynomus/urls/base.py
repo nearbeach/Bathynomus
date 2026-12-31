@@ -41,12 +41,14 @@ NOTES
 ** Each folder and test case is owned by one product, which decides who has access to it. A test run can include
    test cases from any product the user can read, so we don't need to specify the product_id **
 -- FOLDER --
-/api/v1/folder
+/api/v1/folder?product=<product_id>
 /api/v1/folder/<folder_id>
 
 -- TEST CASE --
-/api/v1/test_case
+/api/v1/test_case?product=<product_id>
 /api/v1/test_case/<test_case_id>
+/api/v1/test_case/<test_case_id>/test_case_version
+/api/v1/test_case/<test_case_id>/test_case_version/<test_case_version_id>
 
 
 """

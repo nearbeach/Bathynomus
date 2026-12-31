@@ -2,6 +2,7 @@ import os
 import secrets
 
 import pytest
+from axe_playwright_python.sync_playwright import Axe
 from django.core.cache import cache
 
 from Bathynomus.tests.base import BathynomusData
@@ -24,8 +25,8 @@ class Data(BathynomusData, _SetUp):
         self.user.set_password(self.password)
         self.user.save()
 
-    def set_level(self, level):
-        self.permission_set.product = level
+    def set_level(self, level, permission="product"):
+        setattr(self.permission_set, permission, level)
         self.permission_set.save()
 
 
@@ -54,3 +55,13 @@ def log_in(site, data):
         site.get_by_role("button", name="Log in").click()
 
     return _log_in
+
+
+@pytest.fixture
+def check_accessibility(site):
+    def _check_accessibility():
+        results = Axe().run(site)
+        assert results.violations_count == 0, results.generate_report()
+        assert site.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "The page is too wide"
+
+    return _check_accessibility

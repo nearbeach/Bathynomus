@@ -3,8 +3,9 @@ import { computed, ref, watch } from 'vue';
 import { useI18n } from 'petite-vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
 import { WlkButton } from 'whelk-ui';
+import PageLinks from '@/components/PageLinks.vue';
 import { goToLogin } from '@/composables/navigation';
-import { getProducts, PAGE_SIZE, type ProductList } from '@/composables/products';
+import { getProducts, type ProductList } from '@/composables/products';
 import { usePageTitle } from '@/composables/usePageTitle';
 import { useSessionStore } from '@/stores/session';
 
@@ -21,7 +22,6 @@ const page = computed(() => Math.max(1, Math.trunc(Number(route.query.page)) || 
 const searchText = ref('');
 const products = ref<ProductList | null>(null);
 const hasFailed = ref(false);
-const pages = computed(() => Math.max(1, Math.ceil((products.value?.count ?? 0) / PAGE_SIZE)));
 const canCreate = computed(() => (sessionStore.session?.product_creation_groups.length ?? 0) > 0);
 
 let lastRequest = 0;
@@ -72,7 +72,7 @@ watch(
 <template>
     <div class="heading">
         <h1>{{ t('product_list.title') }}</h1>
-        <RouterLink v-if="canCreate" class="new" to="/product/new">{{ t('product_list.new') }}</RouterLink>
+        <RouterLink v-if="canCreate" class="button-link" to="/product/new">{{ t('product_list.new') }}</RouterLink>
     </div>
 
     <form class="search" role="search" @submit.prevent="submitSearch">
@@ -100,56 +100,11 @@ watch(
             </li>
         </ul>
 
-        <nav v-if="pages > 1" class="pages" :aria-label="t('product_list.pages')">
-            <RouterLink v-if="page > 1" :to="{ query: getQuery(page - 1) }">
-                {{ t('product_list.previous') }}
-            </RouterLink>
-            <span>{{ t('product_list.page', { page, pages }) }}</span>
-            <RouterLink v-if="page < pages" :to="{ query: getQuery(page + 1) }">
-                {{ t('product_list.next') }}
-            </RouterLink>
-        </nav>
+        <PageLinks :page="page" :count="products.count" />
     </template>
 </template>
 
 <style scoped>
-.heading {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-}
-
-.new {
-    padding: 0.5rem 1rem;
-    border-radius: 0.25rem;
-    background: var(--app-deep);
-    color: white;
-    font-weight: 600;
-    text-decoration: none;
-
-    &:hover {
-        background: var(--app-deep-hover);
-    }
-}
-
-.search {
-    display: flex;
-    gap: 0.5rem;
-    margin: 1.5rem 0;
-
-    > input {
-        box-sizing: border-box;
-        flex: 1;
-        min-width: 0;
-        padding: 0.5rem 0.75rem;
-        border: 1px solid var(--app-muted);
-        border-radius: 0.25rem;
-        font: inherit;
-    }
-}
-
 .products {
     display: grid;
     gap: 0.75rem;
@@ -175,12 +130,5 @@ watch(
         -webkit-line-clamp: 2;
         line-clamp: 2;
     }
-}
-
-.pages {
-    display: flex;
-    justify-content: center;
-    gap: 1.5rem;
-    margin-top: 1.5rem;
 }
 </style>

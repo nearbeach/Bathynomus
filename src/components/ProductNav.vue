@@ -1,0 +1,46 @@
+<script setup lang="ts">
+import { useI18n } from 'petite-vue-i18n';
+import { useRoute } from 'vue-router';
+
+defineProps<{ id: string }>();
+
+const { t } = useI18n();
+const route = useRoute();
+</script>
+
+<template>
+    <nav :aria-label="t('product_nav.label')">
+        <RouterLink :to="{ name: 'product', params: { id } }">{{ t('product_nav.details') }}</RouterLink>
+        <!-- Also when looking at one test case -->
+        <RouterLink :class="{ active: route.name !== 'product' }" :to="{ name: 'test-cases', params: { id } }">{{
+            t('product_nav.test_cases')
+        }}</RouterLink>
+    </nav>
+</template>
+
+<style scoped>
+nav {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--app-border);
+}
+
+a {
+    padding: 0.5rem 0;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+
+    &:hover,
+    &.active,
+    &.router-link-exact-active {
+        border-color: var(--app-deep);
+    }
+
+    &.active,
+    &.router-link-exact-active {
+        color: var(--app-text);
+        font-weight: 600;
+    }
+}
+</style>

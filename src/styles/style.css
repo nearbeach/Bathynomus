@@ -16,10 +16,15 @@
  * can be replaced with the --wlk- theme variables.
  */
 body {
-    & :is(input, textarea, .multi-select-container),
+    & :is(input, select, textarea, .multi-select-container),
     & .multi-select-container:has(> input:focus) {
         border-color: var(--app-muted);
         background-color: white;
+    }
+
+    & textarea {
+        padding: 0.5rem;
+        font-family: inherit;
     }
 
     & [class^='wlk-'] > label > span {
@@ -104,4 +109,74 @@ a {
     &.done {
         color: var(--app-success);
     }
+}
+
+.heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.button-link {
+    padding: 0.5rem 1rem;
+    border-radius: 0.25rem;
+    background: var(--app-deep);
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+        background: var(--app-deep-hover);
+    }
+}
+
+.search {
+    display: flex;
+    gap: 0.5rem;
+    margin: 1.5rem 0;
+
+    > input {
+        box-sizing: border-box;
+        flex: 1;
+        min-width: 0;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid var(--app-muted);
+        border-radius: 0.25rem;
+        font: inherit;
+    }
+}
+
+/* A button that only has text, for the less important actions */
+.text-button {
+    padding: 0.25rem 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    background: none;
+    color: var(--app-link);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover:enabled {
+        background: var(--app-border);
+    }
+
+    &:disabled {
+        color: var(--app-muted);
+        text-decoration: none;
+        cursor: default;
+    }
+
+    &.danger {
+        color: var(--app-danger);
+    }
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
 }

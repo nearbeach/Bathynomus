@@ -41,13 +41,22 @@ class BathynomusData:
     def create(self, model, **fields):
         return model.objects.create(**self.audit, **fields)
 
+    def give_access(self, product, **levels):
+        """Give self.user access to another product, through a group of its own"""
+        group = self.create(Group, name="extra")
+        permission_set = self.create(PermissionSet, name="extra", **levels)
+        self.create(UserGroup, username=self.user, group=group, permission_set=permission_set)
+        self.create(ObjectAssignment, group=group, product=product)
+
     def create_product(self, title):
         """Create a product with one of every object inside it, keyed by destination"""
         product = self.create(Product, title=title)
         folder = self.create(Folder, product=product, folder_name=title)
         test_case = self.create(TestCaseModel, product=product, folder=folder)
         version = self.create(TestCaseVersion, test_case=test_case, version_number=1, title=title)
-        step = self.create(TestCaseStep, version=version, step_order=1)
+        test_case.current_version = version
+        test_case.save()
+        step = self.create(TestCaseStep, version=version, step_order=1, action="open")
         test_run = self.create(TestRun, product=product, title=title)
         result = self.create(TestCaseResult, test_run=test_run, test_case_version=version)
 

@@ -7,6 +7,19 @@ export interface ApiResponse<T> {
 /** What the api answers with a 400 - the messages for each field */
 export type FieldErrors = Record<string, string[]>;
 
+/** One page of a list */
+export interface Page<T> {
+    count: number;
+    results: T[];
+}
+
+export const PAGE_SIZE = 25;
+
+/** The permission levels of Bathynomus */
+export const EDIT_LEVEL = 2;
+export const ADD_LEVEL = 3;
+export const DELETE_LEVEL = 4;
+
 export function getCsrfToken(): string {
     // The name has to be at the start or follow a "; ", otherwise "other_csrftoken=..." would match too
     return document.cookie.match(/(?:^|;\s*)csrftoken=([^;]+)/)?.[1] ?? '';

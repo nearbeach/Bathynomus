@@ -1,15 +1,9 @@
 import re
 
 import pytest
-from axe_playwright_python.sync_playwright import Axe
 from playwright.sync_api import expect
 
 from Bathynomus.models.product import Product
-
-
-def check_accessibility(page):
-    results = Axe().run(page)
-    assert results.violations_count == 0, results.generate_report()
 
 
 def test_log_in_and_out(site, log_in):
@@ -78,21 +72,20 @@ def test_create_edit_and_search(site, log_in, data):
 
 
 @pytest.mark.parametrize("width", [375, 1280])
-def test_accessibility(site, log_in, data, width):
+def test_accessibility(site, log_in, data, check_accessibility, width):
     data.set_level(3)
     site.set_viewport_size({"width": width, "height": 800})
-    check_accessibility(site)
+    check_accessibility()
 
     log_in()
     expect(site.get_by_role("listitem")).to_have_count(1)
-    check_accessibility(site)
+    check_accessibility()
 
     site.get_by_role("link", name="New product").click()
     expect(site.get_by_role("button", name="Create product")).to_be_visible()
-    check_accessibility(site)
-    assert site.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+    check_accessibility()
 
     site.get_by_role("link", name="Products").click()
     site.get_by_role("link", name="ours", exact=True).click()
     expect(site.get_by_role("button", name="Save changes")).to_be_visible()
-    check_accessibility(site)
+    check_accessibility()

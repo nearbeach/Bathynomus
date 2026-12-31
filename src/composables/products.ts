@@ -1,4 +1,4 @@
-import { callApi } from '@/composables/api';
+import { callApi, type Page } from '@/composables/api';
 
 export interface Product {
     id: string;
@@ -13,13 +13,7 @@ export interface ProductDetails extends Product {
     user_level: number;
 }
 
-export interface ProductList {
-    count: number;
-    results: Product[];
-}
-
-export const EDIT_LEVEL = 2;
-export const PAGE_SIZE = 25;
+export type ProductList = Page<Product>;
 
 export function getProducts(search: string, page: number) {
     const query = new URLSearchParams({ page: String(page) });
