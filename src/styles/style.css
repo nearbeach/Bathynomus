@@ -1,0 +1,107 @@
+:root {
+    --app-deep: #0b2239;
+    --app-deep-hover: #17395a;
+    --app-page: #f3f6f9;
+    --app-border: #d5dde6;
+    --app-text: #14202c;
+    --app-muted: #4d5f71;
+    --app-link: #0f5a94;
+    --app-danger: #a61b1b;
+    --app-success: #17653a;
+    --app-width: 60rem;
+}
+
+/*
+ * The look of Whelk UI. Version 0.0.38 has no variables for these, so its rules are overruled here. From 0.0.39 they
+ * can be replaced with the --wlk- theme variables.
+ */
+body {
+    & :is(input, textarea, .multi-select-container),
+    & .multi-select-container:has(> input:focus) {
+        border-color: var(--app-muted);
+        background-color: white;
+    }
+
+    & [class^='wlk-'] > label > span {
+        color: var(--app-text);
+    }
+
+    & [class^='wlk-'] > .status-message.error {
+        color: var(--app-danger);
+        font-weight: 400;
+    }
+
+    & .wlk-multi-select {
+        margin-bottom: 1.5rem;
+    }
+
+    & .wlk-button {
+        border-color: var(--app-muted);
+        background-color: white;
+        font: inherit;
+        font-weight: 600;
+
+        &:hover:enabled {
+            background-color: var(--app-border);
+        }
+
+        &.primary {
+            border-color: var(--app-deep);
+            background-color: var(--app-deep);
+            color: white;
+
+            &:hover:enabled {
+                background-color: var(--app-deep-hover);
+            }
+        }
+    }
+}
+
+body {
+    margin: 0;
+    background: var(--app-page);
+    color: var(--app-text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+h1 {
+    margin: 0;
+    font-size: 1.75rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+
+a {
+    color: var(--app-link);
+}
+
+:focus-visible {
+    outline: 3px solid #f0a020;
+    outline-offset: 2px;
+}
+
+.panel {
+    padding: 1.5rem;
+    border: 1px solid var(--app-border);
+    border-radius: 0.5rem;
+    background: white;
+}
+
+.muted {
+    color: var(--app-muted);
+}
+
+.message {
+    margin: 0 0 1rem;
+    font-weight: 600;
+
+    /* Not "error" and "success", as Whelk UI gives those a background */
+    &.failed {
+        color: var(--app-danger);
+    }
+
+    &.done {
+        color: var(--app-success);
+    }
+}

@@ -1,0 +1,6 @@
+-r requirements.txt
+axe-playwright-python
+pytest
+pytest-django
+pytest-playwright
+pytest-xdist

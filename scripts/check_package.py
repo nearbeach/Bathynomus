@@ -1,6 +1,8 @@
 """
 Check that an installed copy of Bathynomus has every file the source has, apart from the tests
 
+The frontend has to be built first, with "npm run build"
+
 Usage: python scripts/check_package.py <path to the virtual environment it is installed in>
 """
 
@@ -21,6 +23,10 @@ def get_files(package: Path) -> set[str]:
 
 def main() -> int:
     source = Path(__file__).resolve().parent.parent / "Bathynomus"
+    if not (source / "static/Bathynomus/manifest.json").is_file():
+        print("The frontend has not been built")
+        return 1
+
     installed = next(Path(sys.argv[1]).glob("lib/python*/site-packages/Bathynomus"), None)
     if installed is None:
         print("Bathynomus is not installed")

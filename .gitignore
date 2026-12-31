@@ -4,3 +4,5 @@ dist/
 Bathynomus.egg-info/
 *.cpython-*
 db.sqlite3
+node_modules/
+Bathynomus/static/Bathynomus/

@@ -7,7 +7,7 @@ from Bathynomus.models.object_assignment.object_assignment import ObjectAssignme
 from Bathynomus.models.user import UserGroup
 
 
-def _get_user_groups(user: User, product_id: UUID | None) -> QuerySet[UserGroup]:
+def get_user_groups(user: User, product_id: UUID | None = None) -> QuerySet[UserGroup]:
     """Get the user's live group memberships - only those with access to the product, when there is one"""
     user_groups = UserGroup.objects.filter(
         is_deleted=False,
@@ -34,7 +34,7 @@ def get_user_level(user: User, permission: str, product_id: UUID | None = None) 
     Without a product_id this is their highest level in any group. That is not enough to let them change something
     inside a product, as the level could come from a group that has no access to it.
     """
-    return _get_user_groups(user, product_id).aggregate(
+    return get_user_groups(user, product_id).aggregate(
         level=Max(f"permission_set__{permission}"),
     )["level"]
 
@@ -45,7 +45,7 @@ def has_additive_permission(user: User, permission: str, additive_permission: st
 
     Both have to come from the same permission set
     """
-    return _get_user_groups(user, product_id).filter(
+    return get_user_groups(user, product_id).filter(
         **{
             f"permission_set__{permission}__gte": 1,
             f"permission_set__{additive_permission}__gte": 1,

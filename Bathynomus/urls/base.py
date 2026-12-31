@@ -1,18 +1,29 @@
 """URL patterns for Bathynomus - root level"""
-from django.urls import path, include
+from django.urls import include, path
 
-from Bathynomus.views.application.application_views import ApplicationView
+from Bathynomus.views.api_v1.not_found_api_view import not_found
+from Bathynomus.views.application.application_views import ApplicationView, LoginView
 
 urlpatterns = [
+    # API
+    path("api/v1/", include("Bathynomus.urls.api_v1")),
+    path("api/<path:_>", not_found),
+
+    # Authentication
+    path("login/", LoginView.as_view(), name="login"),
+
     # Fallback urls to the frontend
     path("<path:_>", ApplicationView.as_view(), name="application"),
-    path("", ApplicationView.as_view(), name="application"),
+    path("", ApplicationView.as_view(), name="home"),
 ]
 
 
 """
 NOTES
 ~~~~~
+
+-- SESSION --
+/api/v1/session  (GET who is logged in, POST log in, DELETE log out)
 
 -- PRODUCT --
 /api/v1/product

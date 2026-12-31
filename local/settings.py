@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -33,6 +34,7 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     'Bathynomus.apps.BathynomusConfig',
     'rest_framework',
+    'django_vite',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -117,6 +119,18 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+# Frontend
+# "npm run dev" has to be running while dev_mode is on. Set VITE_DEV_MODE=0 to use the files from "npm run build"
+
+DJANGO_VITE = {
+    'default': {
+        'dev_mode': os.environ.get('VITE_DEV_MODE', '1') == '1',
+        'manifest_path': BASE_DIR / 'Bathynomus/static/Bathynomus/manifest.json',
+        'static_url_prefix': 'Bathynomus',
+    }
+}
 
 
 # Email
