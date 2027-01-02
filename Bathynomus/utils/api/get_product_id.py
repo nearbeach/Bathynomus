@@ -1,6 +1,7 @@
 from uuid import UUID
 
 from Bathynomus.models.product import Product
+from Bathynomus.models.requirement.requirement import Requirement
 from Bathynomus.models.test_case.folder import Folder
 from Bathynomus.models.test_case.test_case import TestCase
 from Bathynomus.models.test_case.test_case_result import TestCaseResult
@@ -14,6 +15,9 @@ _mapping = {
         'product': 'product',
     }),
     'product': (Product, {}),
+    'requirement': (Requirement, {
+        'product': 'product',
+    }),
     'test_case': (TestCase, {
         'folder': 'folder',
         'product': 'product',

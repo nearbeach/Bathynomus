@@ -7,8 +7,12 @@ import { goToLogin } from '@/composables/navigation';
 import type { Product } from '@/composables/products';
 import { getTestCaseTree, type PickerFolder } from '@/composables/testRuns';
 
-/** Pick test cases from every product the user can read, starting with the product of the test run */
-const props = defineProps<{ product: { id: string; title: string } }>();
+/**
+ * Pick test cases from every product the user can read, starting with the product of the test run
+ *
+ * With onlyProduct the user can only pick from that product, e.g. for the test cases that cover a requirement.
+ */
+const props = defineProps<{ product: { id: string; title: string }; help?: string; onlyProduct?: boolean }>();
 const selected = defineModel<string[]>({ required: true });
 
 const { t } = useI18n();
@@ -59,6 +63,9 @@ async function load() {
 }
 
 async function loadProducts() {
+    if (props.onlyProduct) {
+        return;
+    }
     // Without this list the user can still pick from the product itself
     const { data } = await callApi<Page<Product>>('product/?page_size=1000');
     otherProducts.value = (data?.results ?? []).filter((product) => product.id !== props.product.id);
@@ -80,7 +87,7 @@ watch(productId, load);
 <template>
     <fieldset>
         <legend>{{ t('picker.title') }}</legend>
-        <p class="muted">{{ t('picker.help') }}</p>
+        <p class="muted">{{ help ?? t('picker.help') }}</p>
         <WlkSelect
             v-if="otherProducts.length > 0"
             v-model="productId"

@@ -12,7 +12,10 @@ const isIn = (section: string) => String(route.name).includes(section);
 <template>
     <nav :aria-label="t('product_nav.label')">
         <RouterLink :to="{ name: 'product', params: { id } }">{{ t('product_nav.details') }}</RouterLink>
-        <!-- The tab is also active when looking at one test case or test run -->
+        <!-- The tab is also active when looking at one requirement, test case or test run -->
+        <RouterLink :class="{ active: isIn('requirement') }" :to="{ name: 'requirements', params: { id } }">{{
+            t('product_nav.requirements')
+        }}</RouterLink>
         <RouterLink :class="{ active: isIn('test-case') }" :to="{ name: 'test-cases', params: { id } }">{{
             t('product_nav.test_cases')
         }}</RouterLink>

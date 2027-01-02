@@ -4,6 +4,9 @@ import NotFound from '@/pages/NotFound.vue';
 import ProductList from '@/pages/ProductList.vue';
 import ProductNew from '@/pages/ProductNew.vue';
 import ProductPage from '@/pages/ProductPage.vue';
+import RequirementList from '@/pages/RequirementList.vue';
+import RequirementNew from '@/pages/RequirementNew.vue';
+import RequirementPage from '@/pages/RequirementPage.vue';
 import TestCaseList from '@/pages/TestCaseList.vue';
 import TestCaseNew from '@/pages/TestCaseNew.vue';
 import TestCasePage from '@/pages/TestCasePage.vue';
@@ -20,6 +23,14 @@ export const routes: RouteRecordRaw[] = [
     { path: '/product', name: 'products', component: ProductList },
     { path: '/product/new', name: 'new-product', component: ProductNew },
     { path: '/product/:id', name: 'product', component: ProductPage, props: true },
+    { path: '/product/:id/requirement', name: 'requirements', component: RequirementList, props: true },
+    { path: '/product/:id/requirement/new', name: 'new-requirement', component: RequirementNew, props: true },
+    {
+        path: '/product/:id/requirement/:requirementId',
+        name: 'requirement',
+        component: RequirementPage,
+        props: true,
+    },
     { path: '/product/:id/test_case', name: 'test-cases', component: TestCaseList, props: true },
     { path: '/product/:id/test_case/new', name: 'new-test-case', component: TestCaseNew, props: true },
     { path: '/test_case/:id', name: 'test-case', component: TestCasePage, props: true },

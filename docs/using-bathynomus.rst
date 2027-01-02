@@ -13,8 +13,33 @@ If you forgot your password, ask an administrator for a new one.
 Products
 --------
 
-A product is what you test. Test cases and test runs both belong to a product, and everybody with access to the product
-can get to them.
+A product is what you test. Requirements, test cases and test runs all belong to a product, and everybody with access to
+the product can get to them.
+
+
+Requirements
+------------
+
+A requirement is something the product has to do. Open a product and go to *Requirements* to add one. It has a title, a
+description, a priority and a status:
+
+=============  ===========================================================
+Status         When to use it
+=============  ===========================================================
+Draft          It is still being written
+In review      It is written, and somebody has to agree with it
+Approved       Everybody agrees, so it can be built and tested
+Implemented    It has been built
+Rejected       It will not be built
+Obsolete       It is no longer needed
+=============  ===========================================================
+
+**Coverage.** Pick the test cases that show the requirement works, with *Change test cases*. They have to be in the same
+product. The requirement then shows the last result of each of them, from any test run you can read, and the same
+figures as a test run. A test case that has no result yet counts as *Not run*.
+
+Everybody who can read a requirement can see the titles of the test cases that cover it. Deleting a requirement does not
+change its test cases.
 
 
 Test cases

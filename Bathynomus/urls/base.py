@@ -30,7 +30,7 @@ NOTES
 /api/v1/product
 /api/v1/product/<product_id>
 /api/v1/product/<product_id>/requirement
-/api/v1/product/<product_id>/requirement/<requirement_id>
+/api/v1/product/<product_id>/requirement/<requirement_id>  (PATCH with test_cases sets the coverage)
 
 -- PRODUCT TEST RUN --
 /api/v1/product/<product_id>/test_run

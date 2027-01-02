@@ -35,6 +35,10 @@ class PermissionSet(CommonInfo):
         choices=PermissionLevel,
         default=0,
     )
+    requirement = models.IntegerField(
+        choices=PermissionLevel,
+        default=0,
+    )
     test_case = models.IntegerField(
         choices=PermissionLevel,
         default=0,

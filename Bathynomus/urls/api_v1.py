@@ -5,6 +5,7 @@ from rest_framework.routers import SimpleRouter
 
 from Bathynomus.views.api_v1.folder_api_view import FolderViewSet
 from Bathynomus.views.api_v1.product_api_view import ProductViewSet
+from Bathynomus.views.api_v1.requirement_api_view import RequirementViewSet
 from Bathynomus.views.api_v1.session_api_view import PasswordView, SessionView
 from Bathynomus.views.api_v1.test_case_api_view import TestCaseVersionViewSet, TestCaseViewSet
 from Bathynomus.views.api_v1.test_run_api_view import TestCaseResultViewSet, TestRunViewSet
@@ -16,6 +17,7 @@ router.register(
     TestCaseResultViewSet,
     basename="test_case_result",
 )
+router.register(r"product/(?P<product_id>[^/.]+)/requirement", RequirementViewSet, basename="requirement")
 router.register(r"product/(?P<product_id>[^/.]+)/test_run", TestRunViewSet, basename="test_run")
 router.register("product", ProductViewSet, basename="product")
 router.register(
