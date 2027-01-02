@@ -33,6 +33,8 @@ Add this to the end of ``site_settings/settings.py``:
        "Bathynomus.apps.BathynomusConfig",
        "rest_framework",
        "django_vite",
+       "drf_spectacular",
+       "drf_spectacular_sidecar",
    ]
 
    DJANGO_VITE = {

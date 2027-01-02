@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema_field, extend_schema_serializer
 from rest_framework import serializers
 
 from Bathynomus.models.test_case.test_case import TestCase
@@ -42,11 +43,13 @@ class TestCaseVersionSerializer(TestCaseVersionSummarySerializer):
             "steps",
         ]
 
+    @extend_schema_field(TestCaseStepSerializer(many=True))
     def get_steps(self, version) -> list[dict]:
         steps = version.testcasestep_set.filter(is_deleted=False).order_by("step_order")
         return TestCaseStepSerializer(steps, many=True).data
 
 
+@extend_schema_serializer(component_name="TestCaseRow")
 class TestCaseListSerializer(serializers.ModelSerializer):
     """Class containing the serializer for a test case in a list"""
 

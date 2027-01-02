@@ -1,16 +1,37 @@
 """Module providing the api for products"""
 
+from drf_spectacular.utils import OpenApiParameter, OpenApiTypes, extend_schema_view
 from rest_framework import status, viewsets
 from rest_framework.response import Response
 
 from Bathynomus.decorators.check_user_permissions.destination_permission import destination_permission
 from Bathynomus.decorators.check_user_permissions.object_permission import object_permission
-from Bathynomus.serializers.product_serializer import ProductSerializer
+from Bathynomus.serializers.product_serializer import NewProductSerializer, ProductSerializer
+from Bathynomus.serializers.schema_serializer import ProductDetailSerializer
 from Bathynomus.services.ProductService import ProductService
+from Bathynomus.utils.api.schema import describe
 from Bathynomus.utils.enums.permission_enum import PermissionLevel
 from Bathynomus.views.api_v1.base import ApiMixin
 
 
+@extend_schema_view(
+    list=describe(
+        summary="List the products you can read",
+        parameters=[OpenApiParameter("search", OpenApiTypes.STR, description="Part of the title")],
+        responses=ProductSerializer(many=True),
+    ),
+    create=describe(
+        summary="Create a product",
+        description="group_list are the groups that get access to it. See product_creation_groups in the session.",
+        request=NewProductSerializer,
+        responses={201: ProductSerializer},
+    ),
+    retrieve=describe(summary="Get a product", responses=ProductDetailSerializer),
+    partial_update=describe(
+        summary="Change a product", request=ProductSerializer, responses=ProductDetailSerializer,
+    ),
+    destroy=describe(summary="Delete a product", description="This hides everything in it too.", responses={204: None}),
+)
 class ProductViewSet(ApiMixin, viewsets.GenericViewSet):
     """
     Class handling crud for products

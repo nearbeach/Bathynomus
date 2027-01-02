@@ -22,6 +22,10 @@ urlpatterns = [
 NOTES
 ~~~~~
 
+-- DOCUMENTATION --
+/api/v1/docs  (the Swagger page, for people who are logged in)
+/api/v1/schema  (the OpenAPI description as YAML, or as JSON with ?format=json)
+
 -- SESSION --
 /api/v1/session  (GET who is logged in, POST log in, DELETE log out)
 /api/v1/session/password  (POST change your own password)

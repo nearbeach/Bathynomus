@@ -7,6 +7,7 @@ from Bathynomus.views.api_v1.bug_api_view import BugViewSet
 from Bathynomus.views.api_v1.folder_api_view import FolderViewSet
 from Bathynomus.views.api_v1.product_api_view import ProductViewSet
 from Bathynomus.views.api_v1.requirement_api_view import RequirementViewSet
+from Bathynomus.views.api_v1.schema_api_view import DocsView, SchemaView
 from Bathynomus.views.api_v1.session_api_view import PasswordView, SessionView
 from Bathynomus.views.api_v1.test_case_api_view import TestCaseVersionViewSet, TestCaseViewSet
 from Bathynomus.views.api_v1.test_run_api_view import TestCaseResultViewSet, TestRunViewSet
@@ -30,6 +31,8 @@ router.register(
 router.register("test_case", TestCaseViewSet, basename="test_case")
 
 urlpatterns = [
+    path("docs/", DocsView.as_view(), name="api_docs"),
+    path("schema/", SchemaView.as_view(), name="api_schema"),
     path("session/", SessionView.as_view(), name="session"),
     path("session/password/", PasswordView.as_view(), name="session_password"),
     path("", include(router.urls)),

@@ -1,15 +1,48 @@
 """Module providing the api for the bugs of a product"""
 
+from drf_spectacular.utils import extend_schema_view
 from rest_framework import status, viewsets
 from rest_framework.response import Response
 
 from Bathynomus.decorators.check_user_permissions.object_permission import object_permission
-from Bathynomus.serializers.bug_serializer import BugQuerySerializer
+from Bathynomus.serializers.bug_serializer import BugQuerySerializer, ChangeBugSerializer
+from Bathynomus.serializers.schema_serializer import BugDetailSerializer, BugPageSerializer, conflict
 from Bathynomus.services.BugService import BugService
+from Bathynomus.utils.api.schema import describe
 from Bathynomus.utils.enums.permission_enum import PermissionLevel
 from Bathynomus.views.api_v1.base import ApiMixin
 
 
+@extend_schema_view(
+    list=describe(
+        summary="List the bugs of a product",
+        description="Newest first. The search looks at the title, and at the number (e.g. 12 or #12).",
+        parameters=[BugQuerySerializer],
+        responses=BugPageSerializer,
+    ),
+    create=describe(
+        summary="Report a bug",
+        description="Only title, steps_to_reproduce, expected_result, actual_result and environment are needed. "
+                    "test_case_results links the bug to the results where it was found. They have to be in test runs "
+                    "of the same product.",
+        request=ChangeBugSerializer,
+        responses={201: BugDetailSerializer},
+    ),
+    retrieve=describe(summary="Get a bug", responses=BugDetailSerializer),
+    partial_update=describe(
+        summary="Change a bug",
+        description="Anything left out stays as it is.\n\n"
+                    "- From status Resolved (4) on, a bug needs a resolution. Before that, the resolution is removed.\n"
+                    "- Resolution Duplicate (1) needs duplicate_of: the number of another bug in this product.\n"
+                    "- assigned_to has to be somebody from the assignees of the bug.\n"
+                    "- Send expected_status, the status you saw, with a new status. If somebody else changed the "
+                    "status first, the answer is 409 and nothing is saved.\n"
+                    "- test_case_results replaces every result the bug is linked to.",
+        request=ChangeBugSerializer,
+        responses={200: BugDetailSerializer, 409: conflict("Somebody else changed the status first")},
+    ),
+    destroy=describe(summary="Delete a bug", responses={204: None}),
+)
 class BugViewSet(ApiMixin, viewsets.GenericViewSet):
     """
     Class handling crud for the bugs of a product

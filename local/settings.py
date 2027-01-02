@@ -40,6 +40,8 @@ INSTALLED_APPS = [
     'Bathynomus.apps.BathynomusConfig',
     'rest_framework',
     'django_vite',
+    'drf_spectacular',
+    'drf_spectacular_sidecar',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',

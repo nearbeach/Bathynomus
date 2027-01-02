@@ -346,5 +346,8 @@
   "result_page.bugs": "Bugs",
   "result_page.log_bug": "Report a bug",
   "requirement_page.bugs": "Bugs",
-  "requirement_page.bugs_help": "The bugs found in the results of these test cases."
+  "requirement_page.bugs_help": "The bugs found in the results of these test cases.",
+  "account.api_title": "API",
+  "account.api_help": "Other programs can do everything this website does, through the API.",
+  "account.api_link": "Read the API documentation"
 }

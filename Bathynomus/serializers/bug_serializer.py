@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema_field
 from rest_framework import serializers
 
 from Bathynomus.models.bug.bug import Bug
@@ -28,6 +29,14 @@ class BugListSerializer(serializers.ModelSerializer):
         return get_user_name(bug.assigned_to)
 
 
+class DuplicateOfSerializer(serializers.Serializer):
+    """Class containing the serializer for the bug that another bug is a duplicate of. Only for the documentation"""
+
+    id = serializers.UUIDField()
+    number = serializers.IntegerField()
+    title = serializers.CharField()
+
+
 class BugSerializer(serializers.ModelSerializer):
     """Class containing the serializer for reading a bug"""
 
@@ -49,6 +58,7 @@ class BugSerializer(serializers.ModelSerializer):
     def get_created_by(self, bug) -> str | None:
         return get_user_name(bug.creation_user)
 
+    @extend_schema_field(DuplicateOfSerializer(allow_null=True))
     def get_duplicate_of(self, bug) -> dict | None:
         original = bug.duplicate_of
         if original is None or original.is_deleted:
@@ -88,7 +98,15 @@ class BugQuerySerializer(serializers.Serializer):
     has.
     """
 
-    search = serializers.CharField(required=False, allow_blank=True, default="")
-    status = serializers.ChoiceField(choices=[*BugStatus.choices, ("open", "Open")], required=False)
+    search = serializers.CharField(
+        required=False, allow_blank=True, default="", help_text="Part of the title, or the number",
+    )
+    # All as text, as a query is text, and a list of choices can not mix numbers and text
+    status = serializers.ChoiceField(
+        choices=[*((str(value), label) for value, label in BugStatus.choices), ("open", "Open, not resolved yet")],
+        required=False,
+    )
     severity = serializers.ChoiceField(choices=BugSeverity.choices, required=False)
-    assigned_to = serializers.RegexField(r"^(none|\d+)$", required=False)
+    assigned_to = serializers.RegexField(
+        r"^(none|\d+)$", required=False, help_text='The id of a user, or "none" for bugs that nobody has',
+    )

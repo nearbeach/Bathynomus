@@ -26,6 +26,6 @@ class FolderSerializer(serializers.ModelSerializer):
 class ProductQuerySerializer(serializers.Serializer):
     """Class containing the serializer for the query of lists that belong to a product"""
 
-    product = serializers.UUIDField()
-    folder = serializers.UUIDField(required=False)
-    search = serializers.CharField(required=False, allow_blank=True, default="")
+    product = serializers.UUIDField(help_text="The id of the product")
+    folder = serializers.UUIDField(required=False, help_text="Only what is directly inside this folder")
+    search = serializers.CharField(required=False, allow_blank=True, default="", help_text="Part of the title")

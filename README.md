@@ -17,6 +17,7 @@ The main features for Bathynomus are;
 * Create test runs, and record the results
 * Create reports from test runs
 * Report bugs, from a failed result or on their own, and follow them until they are fixed
+* Use everything from other programs, through an API with Swagger documentation
 
 Planned for after the minimum viable product;
 

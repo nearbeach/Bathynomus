@@ -152,3 +152,22 @@ If somebody else changed the status while you had the page open, Bathynomus tell
 replacing it.
 
 Screenshots, logs and comments on bugs are planned for a later version.
+
+
+The API
+-------
+
+Everything the website does goes through an API, so other programs can do the same. For example, a test tool can record
+its results in a test run.
+
+Go to *Account* and choose *Read the API documentation*, or go to ``/api/v1/docs/``. The page lists every address, what
+to send, and what comes back. You have to be logged in to read it.
+
+**Try it out** on that page sends a real request, as you. It really changes things.
+
+The API uses the same permissions as the website. Other programs log in with ``POST /api/v1/session/``. The documentation
+explains what they have to send after that.
+
+The description itself is at ``/api/v1/schema/``, in the OpenAPI format. Many tools can use it, for example to create a
+client for the API.
+

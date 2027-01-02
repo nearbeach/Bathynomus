@@ -38,5 +38,5 @@ class ChangeRequirementSerializer(RequirementSerializer):
 class RequirementQuerySerializer(serializers.Serializer):
     """Class containing the serializer for the query of the list of requirements"""
 
-    search = serializers.CharField(required=False, allow_blank=True, default="")
+    search = serializers.CharField(required=False, allow_blank=True, default="", help_text="Part of the title")
     status = serializers.ChoiceField(choices=Requirement._meta.get_field("status").choices, required=False)
