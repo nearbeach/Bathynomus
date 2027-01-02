@@ -32,6 +32,7 @@ class ObjectPermissionTests(PermissionTestBase, TestCase):
     def test_level_comes_from_the_objects_own_permission(self):
         for destination, level in (
             ("product", 1),
+            ("requirement", 2),
             ("folder", 2),
             ("test_case", 2),
             ("test_case_version", 2),

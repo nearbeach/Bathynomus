@@ -11,3 +11,14 @@ class TestRunStatus(models.IntegerChoices):
     FAILED = 3, _("Failed")
     BLOCKED = 4, _("Blocked")
     SKIPPED = 5, _("Skipped")
+
+
+class RequirementStatus(models.IntegerChoices):
+    """Class of enum options for where a requirement is in its life"""
+
+    DRAFT = 0, _("Draft")
+    IN_REVIEW = 1, _("In Review")
+    APPROVED = 2, _("Approved")
+    IMPLEMENTED = 3, _("Implemented")
+    REJECTED = 4, _("Rejected")
+    OBSOLETE = 5, _("Obsolete")

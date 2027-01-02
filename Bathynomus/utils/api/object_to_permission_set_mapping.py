@@ -6,6 +6,7 @@ _logger = logging.getLogger(__name__)
 _mapping = {
     'folder': 'test_case',
     'product': 'product',
+    'requirement': 'requirement',
     'test_case': 'test_case',
     'test_case_result': 'test_run',
     'test_case_step': 'test_case',
