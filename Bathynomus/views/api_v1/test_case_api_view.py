@@ -1,17 +1,53 @@
 """Module providing the api for test cases and their versions"""
 
+from drf_spectacular.utils import extend_schema_view
 from rest_framework import status, viewsets
 from rest_framework.response import Response
 
 from Bathynomus.decorators.check_user_permissions.destination_permission import destination_permission
 from Bathynomus.decorators.check_user_permissions.object_permission import object_permission
 from Bathynomus.serializers.folder_serializer import ProductQuerySerializer
-from Bathynomus.serializers.test_case_serializer import TestCaseListSerializer
+from Bathynomus.serializers.schema_serializer import TestCaseDetailSerializer, TestCaseVersionListSerializer, conflict
+from Bathynomus.serializers.test_case_serializer import (
+    NewTestCaseSerializer,
+    TestCaseListSerializer,
+    TestCaseSerializer,
+    TestCaseVersionSerializer,
+    UpdateTestCaseSerializer,
+)
 from Bathynomus.services.TestCaseService import TestCaseService
+from Bathynomus.utils.api.schema import describe
 from Bathynomus.utils.enums.permission_enum import PermissionLevel
 from Bathynomus.views.api_v1.base import ApiMixin
 
 
+@extend_schema_view(
+    list=describe(
+        summary="List the test cases of a product",
+        description="By title. With a folder, only the test cases directly inside it.",
+        parameters=[ProductQuerySerializer],
+        responses=TestCaseListSerializer(many=True),
+    ),
+    create=describe(
+        summary="Create a test case",
+        description="This creates version 1. The product is the product of the folder.",
+        request=NewTestCaseSerializer,
+        responses={201: TestCaseSerializer},
+    ),
+    retrieve=describe(summary="Get a test case, with its current version", responses=TestCaseDetailSerializer),
+    partial_update=describe(
+        summary="Change a test case",
+        description="Anything left out stays as it is. A change to the content creates a new version, and steps "
+                    "replaces every step. Moving it to another folder of the same product does not.\n\n"
+                    "A change to the content needs version_number, the version you changed. If somebody else saved a "
+                    "newer version first, the answer is 409 and nothing is saved.",
+        request=UpdateTestCaseSerializer,
+        responses={200: TestCaseDetailSerializer, 409: conflict("Somebody else saved a newer version first")},
+    ),
+    destroy=describe(
+        summary="Delete a test case", description="Test runs keep the versions they have.", responses={204: None},
+    ),
+)
 class TestCaseViewSet(ApiMixin, viewsets.GenericViewSet):
     """
     Class handling crud for test cases
@@ -51,6 +87,10 @@ class TestCaseViewSet(ApiMixin, viewsets.GenericViewSet):
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
+@extend_schema_view(
+    list=describe(summary="List the versions of a test case", responses=TestCaseVersionListSerializer),
+    retrieve=describe(summary="Get one version of a test case", responses=TestCaseVersionSerializer),
+)
 class TestCaseVersionViewSet(ApiMixin, viewsets.GenericViewSet):
     """Class handling the history of a test case. A version can only be read"""
 

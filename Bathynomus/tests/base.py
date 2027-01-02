@@ -2,6 +2,7 @@
 
 from django.contrib.auth.models import User
 
+from Bathynomus.models.bug.bug import Bug
 from Bathynomus.models.object_assignment.object_assignment import ObjectAssignment
 from Bathynomus.models.permission.group import Group
 from Bathynomus.models.permission.permission_set import PermissionSet
@@ -30,7 +31,7 @@ class BathynomusData:
         self.audit = {"creation_user": self.owner, "change_user": self.owner}
 
         self.group = self.create(Group, name="ours")
-        self.permission_set = self.create(PermissionSet, name="ours", product=1, requirement=2, test_case=2, test_run=3)
+        self.permission_set = self.create(PermissionSet, name="ours", product=1, bug=3, requirement=2, test_case=2, test_run=3)
         self.membership = self.create(
             UserGroup, username=self.user, group=self.group, permission_set=self.permission_set,
         )
@@ -61,6 +62,10 @@ class BathynomusData:
         test_run = self.create(TestRun, product=product, title=title)
         result = self.create(TestCaseResult, test_run=test_run, test_case_version=version)
         requirement = self.create(Requirement, product=product, title=title)
+        bug = self.create(
+            Bug, product=product, number=1, title=title, steps_to_reproduce="open", expected_result="works",
+            actual_result="fails", environment=0,
+        )
 
         return {
             "product": product,
@@ -71,4 +76,5 @@ class BathynomusData:
             "test_run": test_run,
             "test_case_result": result,
             "requirement": requirement,
+            "bug": bug,
         }

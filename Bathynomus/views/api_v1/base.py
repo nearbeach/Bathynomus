@@ -5,6 +5,8 @@ from rest_framework.pagination import PageNumberPagination
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.renderers import JSONRenderer
 
+from Bathynomus.utils.api.schema import BathynomusAutoSchema
+
 
 class BathynomusSessionAuthentication(SessionAuthentication):
     """
@@ -30,3 +32,4 @@ class ApiMixin:
     pagination_class = BathynomusPagination
     permission_classes = [IsAuthenticated]
     renderer_classes = [JSONRenderer]
+    schema = BathynomusAutoSchema()

@@ -12,6 +12,7 @@ from Bathynomus.models.requirement.requirement import Requirement, RequirementTe
 from Bathynomus.models.test_case.test_case import TestCase
 from Bathynomus.models.test_case.test_case_result import TestCaseResult
 from Bathynomus.serializers.requirement_serializer import ChangeRequirementSerializer, RequirementSerializer
+from Bathynomus.services.BugService import BugService
 from Bathynomus.utils.api.get_summary import get_summary
 from Bathynomus.utils.api.get_user_level import get_user_groups, get_user_level
 from Bathynomus.utils.api.get_user_name import get_user_name
@@ -74,6 +75,7 @@ class RequirementService:
             **RequirementSerializer(requirement).data,
             "product_title": requirement.product.title,
             "coverage": self._get_coverage(test_cases, last_results),
+            "bugs": BugService(self.user).get_for_test_cases([test_case.pk for test_case in test_cases]),
             "test_cases": [
                 {
                     "id": test_case.pk,

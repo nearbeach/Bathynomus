@@ -1,5 +1,8 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
 import AccountPage from '@/pages/AccountPage.vue';
+import BugList from '@/pages/BugList.vue';
+import BugNew from '@/pages/BugNew.vue';
+import BugPage from '@/pages/BugPage.vue';
 import NotFound from '@/pages/NotFound.vue';
 import ProductList from '@/pages/ProductList.vue';
 import ProductNew from '@/pages/ProductNew.vue';
@@ -31,6 +34,9 @@ export const routes: RouteRecordRaw[] = [
         component: RequirementPage,
         props: true,
     },
+    { path: '/product/:id/bug', name: 'bugs', component: BugList, props: true },
+    { path: '/product/:id/bug/new', name: 'new-bug', component: BugNew, props: true },
+    { path: '/product/:id/bug/:bugId', name: 'bug', component: BugPage, props: true },
     { path: '/product/:id/test_case', name: 'test-cases', component: TestCaseList, props: true },
     { path: '/product/:id/test_case/new', name: 'new-test-case', component: TestCaseNew, props: true },
     { path: '/test_case/:id', name: 'test-case', component: TestCasePage, props: true },

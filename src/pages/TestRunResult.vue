@@ -3,16 +3,18 @@ import { computed, onMounted, ref } from 'vue';
 import { useI18n } from 'petite-vue-i18n';
 import { onBeforeRouteLeave, onBeforeRouteUpdate, useRouter } from 'vue-router';
 import { WlkButton, WlkTextArea } from 'whelk-ui';
+import BugStatus from '@/components/BugStatus.vue';
 import ProductNav from '@/components/ProductNav.vue';
 import ResultStatus from '@/components/ResultStatus.vue';
 import TestCaseContent from '@/components/TestCaseContent.vue';
-import { callApi, EDIT_LEVEL } from '@/composables/api';
+import { ADD_LEVEL, callApi, EDIT_LEVEL } from '@/composables/api';
 import { formatDate } from '@/composables/dates';
 import { goToLogin } from '@/composables/navigation';
 import {
     getNextOpen,
     getResultUrl,
     getTestRunUrl,
+    FAILED,
     isFinished,
     STATUSES,
     type Result,
@@ -38,6 +40,8 @@ usePageTitle(() => result.value?.test_case_version.title ?? t('test_run_list.tit
 const results = computed(() => testRun.value?.results ?? []);
 const index = computed(() => results.value.findIndex((row) => row.id === props.resultId));
 const canEdit = computed(() => (result.value?.user_level ?? 0) >= EDIT_LEVEL);
+// Offered once the failure is saved, so the bug can start from the notes
+const canLogBug = computed(() => result.value?.status === FAILED && result.value.bug_level >= ADD_LEVEL);
 
 const hasChanges = computed(
     () => result.value !== null && (status.value !== result.value.status || notes.value !== result.value.notes)
@@ -207,6 +211,24 @@ onMounted(load);
                 <p class="notes">{{ result.notes }}</p>
             </template>
         </section>
+
+        <section v-if="result.bugs.length > 0 || canLogBug" class="panel" aria-labelledby="bugs-title">
+            <h2 id="bugs-title">{{ t('result_page.bugs') }}</h2>
+            <ul v-if="result.bugs.length > 0" class="bugs">
+                <li v-for="bug in result.bugs" :key="bug.id">
+                    <RouterLink :to="{ name: 'bug', params: { id: bug.product, bugId: bug.id } }">{{
+                        t('bug_page.title', { number: bug.number, title: bug.title })
+                    }}</RouterLink>
+                    <BugStatus :status="bug.status" />
+                </li>
+            </ul>
+            <RouterLink
+                v-if="canLogBug"
+                class="button-link"
+                :to="{ name: 'new-bug', params: { id }, query: { run: runId, result: resultId } }"
+                >{{ t('result_page.log_bug') }}</RouterLink
+            >
+        </section>
     </template>
 </template>
 
@@ -261,6 +283,20 @@ label:has(> input[type='radio']) {
         border-color: var(--app-deep);
         box-shadow: inset 0 0 0 1px var(--app-deep);
         font-weight: 600;
+    }
+}
+
+.bugs {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1rem;
+        margin-bottom: 0.5rem;
+        overflow-wrap: anywhere;
     }
 }
 

@@ -1,16 +1,43 @@
 """Module providing the api for folders"""
 
+from drf_spectacular.utils import OpenApiParameter, OpenApiTypes, extend_schema_view
 from rest_framework import status, viewsets
 from rest_framework.response import Response
 
 from Bathynomus.decorators.check_user_permissions.destination_permission import destination_permission
 from Bathynomus.decorators.check_user_permissions.object_permission import object_permission
-from Bathynomus.serializers.folder_serializer import ProductQuerySerializer
+from Bathynomus.serializers.folder_serializer import FolderSerializer, ProductQuerySerializer
+from Bathynomus.serializers.schema_serializer import FolderListSerializer, conflict
 from Bathynomus.services.FolderService import FolderService
+from Bathynomus.utils.api.schema import describe
 from Bathynomus.utils.enums.permission_enum import PermissionLevel
 from Bathynomus.views.api_v1.base import ApiMixin
 
 
+@extend_schema_view(
+    list=describe(
+        summary="List the folders of a product",
+        description="Every folder, without pages.",
+        parameters=[OpenApiParameter("product", OpenApiTypes.UUID, required=True, description="The id of the product")],
+        responses=FolderListSerializer,
+    ),
+    create=describe(
+        summary="Create a folder",
+        description="parent_folder puts it inside another folder of the same product.",
+        request=FolderSerializer,
+        responses={201: FolderSerializer},
+    ),
+    partial_update=describe(
+        summary="Rename or move a folder",
+        description="The product can not be changed. A folder can not go inside itself, or inside a folder in it.",
+        request=FolderSerializer,
+        responses=FolderSerializer,
+    ),
+    destroy=describe(
+        summary="Delete a folder",
+        responses={204: None, 409: conflict("The folder is not empty")},
+    ),
+)
 class FolderViewSet(ApiMixin, viewsets.GenericViewSet):
     """
     Class handling crud for folders

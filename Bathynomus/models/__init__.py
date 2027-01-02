@@ -1,6 +1,7 @@
 """Module providing Models for Bathynomus"""
 
 from . import product, user
+from .bug import bug
 from .misc import tag
 from .object_assignment import object_assignment
 from .permission import group, permission_set

@@ -22,6 +22,10 @@ urlpatterns = [
 NOTES
 ~~~~~
 
+-- DOCUMENTATION --
+/api/v1/docs  (the Swagger page, for people who are logged in)
+/api/v1/schema  (the OpenAPI description as YAML, or as JSON with ?format=json)
+
 -- SESSION --
 /api/v1/session  (GET who is logged in, POST log in, DELETE log out)
 /api/v1/session/password  (POST change your own password)
@@ -29,6 +33,8 @@ NOTES
 -- PRODUCT --
 /api/v1/product
 /api/v1/product/<product_id>
+/api/v1/product/<product_id>/bug
+/api/v1/product/<product_id>/bug/<bug_id>  (PATCH with test_case_results sets the results it was found in)
 /api/v1/product/<product_id>/requirement
 /api/v1/product/<product_id>/requirement/<requirement_id>  (PATCH with test_cases sets the coverage)
 
@@ -36,7 +42,7 @@ NOTES
 /api/v1/product/<product_id>/test_run
 /api/v1/product/<product_id>/test_run/<test_run_id>
 /api/v1/product/<product_id>/test_run/<test_run_id>/csv
-/api/v1/product/<product_id>/test_run/<test_run_id>/test_case_result/<test_case_result_id>
+/api/v1/product/<product_id>/test_run/<test_run_id>/test_case_result/<test_case_result_id>  (GET includes its bugs)
 
 
 ** Each folder and test case is owned by one product, which decides who has access to it. A test run can include

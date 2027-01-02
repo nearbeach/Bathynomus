@@ -33,6 +33,7 @@ const requirement = (user_level = 4, data: object = {}) => ({
         product_title: 'Whelk',
         user_level,
         coverage: coverage({ 0: 1, 3: 1 }, 2, 1),
+        bugs: [],
         test_cases: [
             {
                 id: 't1', title: 'Log in', priority: 1, automation_status: 1, version_number: 3,

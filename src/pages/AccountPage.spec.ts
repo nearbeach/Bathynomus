@@ -18,6 +18,13 @@ async function change(current = 'old secret', password = 'new secret', repeat = 
     return { wrapper, inputs };
 }
 
+test('the account page links to the api documentation', async () => {
+    mockApi({ status: 204 });
+    const { wrapper } = await mountPage(AccountPage, '/account');
+    const link = wrapper.findAll('a').find((item) => item.text() === 'Read the API documentation');
+    expect(link?.attributes('href')).toBe('/api/v1/docs/');
+});
+
 test('changing the password empties the form', async () => {
     const mock = mockApi({ status: 204 });
     const { wrapper, inputs } = await change();

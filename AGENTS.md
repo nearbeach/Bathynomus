@@ -5,8 +5,8 @@ Context for AI coding agents working on Bathynomus. Humans should start with [RE
 ## What Bathynomus is
 
 An open source quality assurance tool, in the spirit of HP Quality Center / ALM. It is in alpha. Everything belongs to a
-**product**: requirements, folders, test cases (with an unchangeable version history), test runs and their results, and
-reports on those runs.
+**product**: requirements, folders, test cases (with an unchangeable version history), test runs and their results,
+reports on those runs, and bugs (which can be linked to the results where they were found).
 
 ## Stack
 
@@ -61,6 +61,11 @@ Bathynomus/
 - An object that does not exist, or belongs to another parent, is a 404. No access is a 403. Logged out is a 401.
   A clash with what is saved is a 409 (`utils/api/conflict.py`). Use `select_for_update()` inside `transaction.atomic()`
   where two users could change the same thing.
+- **Api documentation** (drf-spectacular, at `/api/v1/docs/`). Describe every new endpoint with
+  `@extend_schema_view(action=describe(...))` from `utils/api/schema.py`, not `extend_schema` - that one needs a setting
+  the site does not have. Give it a summary, the request serializer and the answer. Answers that a service builds as a
+  dict are described in `serializers/schema_serializer.py`; `tests/test_schema.py` checks them against real answers and
+  fails on any drf-spectacular warning. The 400/401/403/404 answers are added for you.
 - A new PermissionSet field needs a migration; decide what existing permission sets get (see `0002_requirement.py`).
 
 ## Frontend layout and rules

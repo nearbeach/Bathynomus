@@ -1,15 +1,46 @@
 """Module providing the api for the requirements of a product"""
 
+from drf_spectacular.utils import extend_schema_view
 from rest_framework import status, viewsets
 from rest_framework.response import Response
 
 from Bathynomus.decorators.check_user_permissions.object_permission import object_permission
-from Bathynomus.serializers.requirement_serializer import RequirementQuerySerializer
+from Bathynomus.serializers.requirement_serializer import ChangeRequirementSerializer, RequirementQuerySerializer
+from Bathynomus.serializers.schema_serializer import RequirementDetailSerializer, RequirementPageSerializer
 from Bathynomus.services.RequirementService import RequirementService
+from Bathynomus.utils.api.schema import describe
 from Bathynomus.utils.enums.permission_enum import PermissionLevel
 from Bathynomus.views.api_v1.base import ApiMixin
 
 
+@extend_schema_view(
+    list=describe(
+        summary="List the requirements of a product",
+        description="By title, with how well each one is covered.",
+        parameters=[RequirementQuerySerializer],
+        responses=RequirementPageSerializer,
+    ),
+    create=describe(
+        summary="Create a requirement",
+        description="test_cases are the test cases that cover it. They have to be in the same product.",
+        request=ChangeRequirementSerializer,
+        responses={201: RequirementDetailSerializer},
+    ),
+    retrieve=describe(
+        summary="Get a requirement",
+        description="With the last result of each test case that covers it, and the bugs found in them.",
+        responses=RequirementDetailSerializer,
+    ),
+    partial_update=describe(
+        summary="Change a requirement",
+        description="Anything left out stays as it is. test_cases replaces every test case that covers it.",
+        request=ChangeRequirementSerializer,
+        responses=RequirementDetailSerializer,
+    ),
+    destroy=describe(
+        summary="Delete a requirement", description="Its test cases stay as they are.", responses={204: None},
+    ),
+)
 class RequirementViewSet(ApiMixin, viewsets.GenericViewSet):
     """
     Class handling crud for the requirements of a product

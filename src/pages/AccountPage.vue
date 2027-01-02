@@ -120,6 +120,13 @@ async function save() {
             <template #action-state>{{ t('account.submitting') }}</template>
         </WlkButton>
     </form>
+
+    <section class="panel" aria-labelledby="api-title">
+        <h2 id="api-title">{{ t('account.api_title') }}</h2>
+        <p>{{ t('account.api_help') }}</p>
+        <!-- A page of the server, not of this application, so a normal link -->
+        <a href="/api/v1/docs/">{{ t('account.api_link') }}</a>
+    </section>
 </template>
 
 <style scoped>
@@ -135,5 +142,14 @@ h2 {
 
 form {
     max-width: 26rem;
+}
+
+section {
+    max-width: 26rem;
+    margin-top: 1.5rem;
+
+    p {
+        margin: 0 0 0.75rem;
+    }
 }
 </style>
