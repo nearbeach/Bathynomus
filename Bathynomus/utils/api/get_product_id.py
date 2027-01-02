@@ -1,5 +1,6 @@
 from uuid import UUID
 
+from Bathynomus.models.bug.bug import Bug
 from Bathynomus.models.product import Product
 from Bathynomus.models.requirement.requirement import Requirement
 from Bathynomus.models.test_case.folder import Folder
@@ -11,6 +12,9 @@ from Bathynomus.models.test_run.test_run import TestRun
 
 # Each destination's model, and how to reach every object that owns it
 _mapping = {
+    'bug': (Bug, {
+        'product': 'product',
+    }),
     'folder': (Folder, {
         'product': 'product',
     }),

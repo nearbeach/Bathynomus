@@ -5,8 +5,8 @@ Context for AI coding agents working on Bathynomus. Humans should start with [RE
 ## What Bathynomus is
 
 An open source quality assurance tool, in the spirit of HP Quality Center / ALM. It is in alpha. Everything belongs to a
-**product**: requirements, folders, test cases (with an unchangeable version history), test runs and their results, and
-reports on those runs.
+**product**: requirements, folders, test cases (with an unchangeable version history), test runs and their results,
+reports on those runs, and bugs (which can be linked to the results where they were found).
 
 ## Stack
 

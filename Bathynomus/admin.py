@@ -42,7 +42,7 @@ class GroupAdmin(CommonInfoAdmin):
 class PermissionSetAdmin(CommonInfoAdmin):
     """Admin page for permission sets"""
 
-    list_display = ("name", "product", "requirement", "test_case", "test_run", "is_deleted")
+    list_display = ("name", "product", "requirement", "bug", "test_case", "test_run", "is_deleted")
     search_fields = ("name",)
 
 

@@ -6,7 +6,7 @@ up once in the administration pages, at http://localhost:8000/admin/.
 
 1. **Create a group.** Under *Groups* in the Bathynomus section, add a group, for example "Testers". The *Groups* under
    "Authentication and Authorization" are from Django, and Bathynomus does not use them.
-2. **Create a permission set.** Under *Permission Sets*, add one, for example "Everything". Set *Product*,
+2. **Create a permission set.** Under *Permission Sets*, add one, for example "Everything". Set *Bug*, *Product*,
    *Requirement*, *Test case* and *Test run* to "Full Permission". :doc:`permissions` explains every level.
 3. **Add yourself to the group.** Under *User Groups*, choose your user, the group and the permission set.
 

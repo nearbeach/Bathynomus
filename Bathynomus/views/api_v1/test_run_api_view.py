@@ -7,6 +7,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from Bathynomus.decorators.check_user_permissions.object_permission import object_permission
+from Bathynomus.services.BugService import BugService
 from Bathynomus.services.ReportService import ReportService
 from Bathynomus.services.TestRunService import TestRunService
 from Bathynomus.utils.api.get_user_level import has_additive_permission
@@ -57,12 +58,14 @@ class TestCaseResultViewSet(ApiMixin, viewsets.GenericViewSet):
     Class handling the results of a test run. The list of results comes with the test run
 
     Users with the additive test_run_note permission can read a test run, and write notes, but not set the status.
+    Reading a result also gives the bugs found in it, and the user's bug level, so the page can offer to log one.
     """
 
     @object_permission(PermissionLevel.READ_ONLY)
     def retrieve(self, request, product_id, test_run_id, pk, user_level):
         return Response({
             **TestRunService.retrieve_result(pk),
+            **BugService(request.user).get_for_result(pk, product_id),
             "can_write_notes": user_level >= PermissionLevel.EDIT_ONLY or has_additive_permission(
                 request.user, "test_run", "test_run_note", product_id,
             ),
@@ -72,4 +75,9 @@ class TestCaseResultViewSet(ApiMixin, viewsets.GenericViewSet):
     @object_permission(PermissionLevel.EDIT_ONLY, additive_permission="test_run_note")
     def partial_update(self, request, product_id, test_run_id, pk, user_level):
         data = TestRunService(request.user).update_result(pk, request.data, user_level)
-        return Response({**data, "can_write_notes": True, "user_level": user_level})
+        return Response({
+            **data,
+            **BugService(request.user).get_for_result(pk, product_id),
+            "can_write_notes": True,
+            "user_level": user_level,
+        })

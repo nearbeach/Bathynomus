@@ -37,6 +37,7 @@ class TagAssignment(CommonInfo):
     class ObjectEnum(models.TextChoices):
         """Class contains enum choices for object enum."""
 
+        BUG = "bug", _("Bug")
         PRODUCT = "product", _("Product")
         REQUIREMENT = "requirement", _("Requirement")
         TEST_CASE = "test_case", _("Test Case")

@@ -31,6 +31,7 @@ const result = (id: string, data: object = {}) => ({
     status: 200,
     data: {
         id, test_run: 'r', status: 0, notes: 'old', executed_by: null, executed_at: null, can_write_notes: true, user_level: 4,
+        bugs: [], bug_level: 0,
         test_case_version: {
             id: 'v', version_number: 7, title: `Case ${id}`, preconditions: '', priority: 2, automation_status: 1,
             change_note: '', created_by: 'x', date_created: '', steps: [{ action: 'open', expected_result: '' }],

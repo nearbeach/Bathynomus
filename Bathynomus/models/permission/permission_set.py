@@ -31,6 +31,10 @@ class PermissionSet(CommonInfo):
         default=0,
     )
     # REGULAR PERMISSIONS
+    bug = models.IntegerField(
+        choices=PermissionLevel,
+        default=0,
+    )
     product = models.IntegerField(
         choices=PermissionLevel,
         default=0,

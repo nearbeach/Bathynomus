@@ -1,4 +1,5 @@
 import { callApi, type Page } from '@/composables/api';
+import type { BugLink } from '@/composables/bugs';
 import type { Summary } from '@/composables/testRuns';
 
 /** The numbers are the RequirementStatus of the backend */
@@ -48,6 +49,8 @@ export interface CoveringTestCase {
 export interface Requirement extends RequirementRow {
     product_title: string;
     test_cases: CoveringTestCase[];
+    /** The bugs found in the results of those test cases, from the products where the user can read bugs */
+    bugs: BugLink[];
     user_level: number;
 }
 

@@ -1,4 +1,5 @@
 import { callApi, type Page } from '@/composables/api';
+import type { BugLink } from '@/composables/bugs';
 import { getFolders, sortFolders, type FolderRow, type TestCaseRow, type Version } from '@/composables/testCases';
 
 /** The numbers are the TestRunStatus of the backend */
@@ -58,6 +59,9 @@ export interface Result extends Execution {
     test_run: string;
     test_case_version: Version;
     can_write_notes: boolean;
+    /** The bugs found in this result, and what the user can do with bugs in this product */
+    bugs: BugLink[];
+    bug_level: number;
     user_level: number;
 }
 

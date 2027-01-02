@@ -13,7 +13,7 @@ If you forgot your password, ask an administrator for a new one.
 Products
 --------
 
-A product is what you test. Requirements, test cases and test runs all belong to a product, and everybody with access to
+A product is what you test. Requirements, test cases, test runs and bugs all belong to a product, and everybody with access to
 the product can get to them.
 
 
@@ -94,3 +94,61 @@ Percentages are rounded down, so 100% always means everything.
 
 *Download as CSV* gives you every result as a file for a spreadsheet. The times in it are in UTC. A text that a spreadsheet
 could run as a formula gets a ``'`` in front of it.
+
+
+Bugs
+----
+
+A bug is something in the product that does not work as expected. Go to *Bugs* to see them, or to report one with *Report
+a bug*. Each bug gets a number, counting up in each product, so you can talk about "bug 12".
+
+**Reporting a bug.** Only a few things are needed at first: a title, the steps to reproduce it, the expected and the
+actual result, and the environment where you found it. Make the title specific, for example "Checkout fails when the cart
+has 50 items", not "Checkout broken". Everything else can be filled in later.
+
+**From a failed result.** When you save a result as *Failed*, the result page offers *Report a bug*. The new bug starts
+with the steps and expected results of the test case, and your notes as the actual result. The bug is then linked to the
+result. The result, and every requirement that the test case covers, show the bug.
+
+**Severity and priority** are two different things. Severity is how bad the problem is:
+
+=============  ===========================================================
+Severity       When to use it
+=============  ===========================================================
+Critical       A crash, lost data, or a security problem
+Major          An important feature does not work
+Minor          Something does not work, but there is an easy way around it
+Trivial        A cosmetic problem, like a typo
+=============  ===========================================================
+
+Priority is how soon the bug has to be fixed. That is a business decision, so a minor bug can still have a high priority.
+
+**Environment** is where the bug was found: Production, Staging, Development, Test or Other. More options will come later.
+
+**Assigned to** is the person who works on the bug. You can only choose people who can change the bugs of the product.
+
+**Status.** Change it in *Status and resolution* on the bug's page:
+
+=============  ===========================================================
+Status         When to use it
+=============  ===========================================================
+New            Somebody reported it, and nobody has looked at it yet
+Triaged        Somebody checked it, and set the severity and priority
+In progress    Somebody is working on it
+In review      The fix is being reviewed
+Resolved       It is done, for the reason in the resolution
+Verified       A tester checked the fix, and it works
+Closed         Nothing more will happen with it
+=============  ===========================================================
+
+From *Resolved* on, a bug needs a **resolution**: Fixed, Duplicate, Won't fix, Cannot reproduce, or Works as intended. A
+duplicate also needs the number of the original bug. To reopen a bug, set it back to *Triaged*. This removes the
+resolution.
+
+Bathynomus records when a bug was resolved and closed, and who verified it and when. Moving a bug back clears these
+again. Closing a bug straight away, for example as Won't fix, does not make it verified.
+
+If somebody else changed the status while you had the page open, Bathynomus tells you and shows their change, instead of
+replacing it.
+
+Screenshots, logs and comments on bugs are planned for a later version.

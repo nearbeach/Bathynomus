@@ -3,6 +3,7 @@ import { computed, nextTick, onMounted, ref, useTemplateRef } from 'vue';
 import { useI18n } from 'petite-vue-i18n';
 import { useRouter } from 'vue-router';
 import { WlkButton } from 'whelk-ui';
+import BugStatus from '@/components/BugStatus.vue';
 import ProductNav from '@/components/ProductNav.vue';
 import RequirementForm from '@/components/RequirementForm.vue';
 import ResultStatus from '@/components/ResultStatus.vue';
@@ -247,6 +248,33 @@ onMounted(load);
                 </div>
             </template>
         </template>
+
+        <template v-if="requirement.bugs.length > 0">
+            <h2 class="bugs-heading">{{ t('requirement_page.bugs') }}</h2>
+            <p class="muted">{{ t('requirement_page.bugs_help') }}</p>
+            <div class="panel table" tabindex="0" role="region" :aria-label="t('requirement_page.bugs')">
+                <table>
+                    <thead>
+                        <tr>
+                            <th scope="col">{{ t('bug.title') }}</th>
+                            <th scope="col">{{ t('bug.status') }}</th>
+                            <th scope="col">{{ t('bug.severity') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="bug in requirement.bugs" :key="bug.id">
+                            <td class="name">
+                                <RouterLink :to="{ name: 'bug', params: { id: bug.product, bugId: bug.id } }">{{
+                                    t('bug_page.title', { number: bug.number, title: bug.title })
+                                }}</RouterLink>
+                            </td>
+                            <td><BugStatus :status="bug.status" /></td>
+                            <td>{{ t(`bug.severity_${bug.severity}`) }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </template>
     </template>
 </template>
 
@@ -297,5 +325,9 @@ h2 {
 
 .summary {
     margin-bottom: 0.5rem;
+}
+
+.bugs-heading {
+    margin: 2rem 0 0.25rem;
 }
 </style>

@@ -3,6 +3,7 @@
 from django.urls import include, path
 from rest_framework.routers import SimpleRouter
 
+from Bathynomus.views.api_v1.bug_api_view import BugViewSet
 from Bathynomus.views.api_v1.folder_api_view import FolderViewSet
 from Bathynomus.views.api_v1.product_api_view import ProductViewSet
 from Bathynomus.views.api_v1.requirement_api_view import RequirementViewSet
@@ -17,6 +18,7 @@ router.register(
     TestCaseResultViewSet,
     basename="test_case_result",
 )
+router.register(r"product/(?P<product_id>[^/.]+)/bug", BugViewSet, basename="bug")
 router.register(r"product/(?P<product_id>[^/.]+)/requirement", RequirementViewSet, basename="requirement")
 router.register(r"product/(?P<product_id>[^/.]+)/test_run", TestRunViewSet, basename="test_run")
 router.register("product", ProductViewSet, basename="product")

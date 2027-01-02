@@ -4,6 +4,7 @@ from django.db import connection
 from django.test import TransactionTestCase, skipUnlessDBFeature
 from rest_framework.test import APIClient
 
+from Bathynomus.models.bug.bug import Bug
 from Bathynomus.models.test_case.folder import Folder
 from Bathynomus.models.test_case.test_case import TestCase
 from Bathynomus.models.test_case.test_case_version import TestCaseVersion
@@ -21,6 +22,7 @@ class SameTimeTests(BathynomusData, TransactionTestCase):
     def setUp(self):
         super().setUp()
         self.permission_set.test_case = 4
+        self.permission_set.bug = 4
         self.permission_set.save()
         self.product = self.ours["product"]
         self.folder = self.ours["folder"]
@@ -81,3 +83,20 @@ class SameTimeTests(BathynomusData, TransactionTestCase):
                 TestCase.objects.filter(folder=folder).exists() or Folder.objects.filter(parent_folder=folder).exists()
             )
             self.assertEqual((folder.is_deleted, statuses[0]), (not is_used, 409 if is_used else 204))
+
+    def test_new_bugs_never_get_the_same_number(self):
+        report = {
+            "title": "new", "steps_to_reproduce": "open", "expected_result": "works", "actual_result": "fails",
+            "environment": 0,
+        }
+        statuses = self.call_together(*[("post", f"/api/v1/product/{self.product.pk}/bug/", report)] * 6)
+        self.assertEqual(statuses, [201] * 6)
+        numbers = Bug.objects.filter(product=self.product).values_list("number", flat=True)
+        self.assertEqual(sorted(numbers), [1, 2, 3, 4, 5, 6, 7])
+
+    def test_only_one_status_change_wins(self):
+        url = f"/api/v1/product/{self.product.pk}/bug/{self.ours['bug'].pk}/"
+        statuses = self.call_together(*[
+            ("patch", url, {"status": status, "expected_status": 0}) for status in (1, 2, 3)
+        ])
+        self.assertEqual(sorted(statuses), [200, 409, 409])

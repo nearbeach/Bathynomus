@@ -16,11 +16,11 @@ The main features for Bathynomus are;
 * Create test cases, with a history of every change
 * Create test runs, and record the results
 * Create reports from test runs
+* Report bugs, from a failed result or on their own, and follow them until they are fixed
 
 Planned for after the minimum viable product;
 
 * Create test plans
-* Create issues/bugs
 * Assign the tests in a test run to testers, with more than one tester on a test to try and replicate a result
 
 ## Installation

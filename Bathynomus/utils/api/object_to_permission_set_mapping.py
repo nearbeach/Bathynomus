@@ -4,6 +4,7 @@ _logger = logging.getLogger(__name__)
 
 # Which PermissionSet field decides what a user can do with each destination
 _mapping = {
+    'bug': 'bug',
     'folder': 'test_case',
     'product': 'product',
     'requirement': 'requirement',
